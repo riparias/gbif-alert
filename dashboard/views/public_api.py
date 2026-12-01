@@ -4,13 +4,20 @@ from django.contrib.gis.gdal import GDALException
 from django.contrib.gis.geos import GEOSException, GEOSGeometry
 from django.core.exceptions import BadRequest
 from django.core.paginator import Paginator
-from django.db.models import Count
+from django.db.models import Count, Exists, OuterRef
 from django.http import JsonResponse, HttpRequest
+from django.shortcuts import get_object_or_404
 from gisserver.features import FeatureType, ServiceDescription, field  # type: ignore
 from gisserver.types import XsdElement, XsdTypes  # type: ignore
 from gisserver.views import WFSView  # type: ignore
 
-from dashboard.models import Species, DATA_SRID, Observation
+from dashboard.models import (
+    Alert,
+    DATA_SRID,
+    Observation,
+    ObservationUnseen,
+    Species,
+)
 from dashboard.views.deprecation import deprecated_endpoint
 from dashboard.views.helpers import (
     model_to_json_list,
@@ -265,6 +272,68 @@ class CustomXsdElementDataSetGBIFKey(XSDElementForceStringType):
         return instance.source_dataset.gbif_dataset_key
 
 
+def observation_wfs_fields() -> list:
+    """The observation columns served by both WFS endpoints (public and per-alert feed).
+
+    A function rather than a constant: gisserver binds each field() object to a
+    single FeatureType and refuses to reuse it, and the feed builds a new
+    FeatureType per request.
+    """
+    return [
+        "location",
+        "gbif_id",
+        "stable_id",
+        "species_id",
+        field(
+            "species_gbif_key",
+            model_attribute="species",
+            xsd_class=CustomXsdElementGBIFTaxonKey,
+        ),
+        field(
+            "species_col_key",
+            model_attribute="species",
+            xsd_class=CustomXsdElementCOLTaxonKey,
+        ),
+        field(
+            "species_scientific_name",
+            model_attribute="species",
+            xsd_class=CustomXsdElementScientificName,
+        ),
+        # One column per language in settings.LANGUAGES.
+        *[
+            field(
+                f"species_vernacular_name_{code}",
+                model_attribute="species",
+                xsd_class=_vernacular_name_xsd_class(code),
+            )
+            for code, _name in settings.LANGUAGES
+        ],
+        field(
+            "dataset_name",
+            model_attribute="source_dataset",
+            xsd_class=CustomXsdElementDatasetName,
+        ),
+        field(
+            "dataset_gbif_key",
+            model_attribute="source_dataset",
+            xsd_class=CustomXsdElementDataSetGBIFKey,
+        ),
+        field("observation_date", model_attribute="date"),
+        "individual_count",
+        "locality",
+        "municipality",
+        field(
+            "basis_of_record",
+            model_attribute="basis_of_record",
+            xsd_class=CustomXsdElementBasisOfRecord,
+        ),
+        "recorded_by",
+        "coordinate_uncertainty_in_meters",
+        "references",
+        "verified",
+    ]
+
+
 class ObservationsWFSView(WFSView):
     def get_service_description(self, service: str) -> ServiceDescription:
         # Without this, django-gisserver advertises the service as "Unnamed" in
@@ -283,60 +352,58 @@ class ObservationsWFSView(WFSView):
         )
 
     feature_types = [
-        FeatureType(
-            Observation.objects.all(),
-            fields=[
-                "location",
-                "gbif_id",
-                "stable_id",
-                "species_id",
-                field(
-                    "species_gbif_key",
-                    model_attribute="species",
-                    xsd_class=CustomXsdElementGBIFTaxonKey,
-                ),
-                field(
-                    "species_col_key",
-                    model_attribute="species",
-                    xsd_class=CustomXsdElementCOLTaxonKey,
-                ),
-                field(
-                    "species_scientific_name",
-                    model_attribute="species",
-                    xsd_class=CustomXsdElementScientificName,
-                ),
-                # One column per language in settings.LANGUAGES.
-                *[
-                    field(
-                        f"species_vernacular_name_{code}",
-                        model_attribute="species",
-                        xsd_class=_vernacular_name_xsd_class(code),
-                    )
-                    for code, _name in settings.LANGUAGES
-                ],
-                field(
-                    "dataset_name",
-                    model_attribute="source_dataset",
-                    xsd_class=CustomXsdElementDatasetName,
-                ),
-                field(
-                    "dataset_gbif_key",
-                    model_attribute="source_dataset",
-                    xsd_class=CustomXsdElementDataSetGBIFKey,
-                ),
-                field("observation_date", model_attribute="date"),
-                "individual_count",
-                "locality",
-                "municipality",
-                field(
-                    "basis_of_record",
-                    model_attribute="basis_of_record",
-                    xsd_class=CustomXsdElementBasisOfRecord,
-                ),
-                "recorded_by",
-                "coordinate_uncertainty_in_meters",
-                "references",
-                "verified",
-            ],
-        ),
+        FeatureType(Observation.objects.all(), fields=observation_wfs_fields()),
     ]
+
+
+class CustomXsdElementViewed(XsdElement):
+    """Whether the alert owner has viewed the observation.
+
+    Reads the `viewed` annotation AlertFeedWFSView puts on its queryset (one
+    EXISTS subquery for the whole response, rather than a lookup per row).
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.type = XsdTypes.boolean
+
+    def get_value(self, instance):
+        return instance.viewed
+
+
+class AlertFeedWFSView(ObservationsWFSView):
+    """Read-only WFS of a single alert's observations, at a secret per-alert URL.
+
+    The feed token in the URL is the only credential, so GIS clients can use it
+    as a plain URL. Serving the feed never changes the owner's seen/unseen
+    status: a GIS client refreshing a layer must not clear their triage list.
+    """
+
+    def setup(self, request, *args, **kwargs):
+        # Looked up here rather than in dispatch(): overriding dispatch() would
+        # drop the @csrf_exempt that WFS POST requests rely on.
+        super().setup(request, *args, **kwargs)
+        self.alert = get_object_or_404(Alert, feed_token=kwargs["feed_token"])
+
+    def get_service_description(self, service: str) -> ServiceDescription:
+        description = super().get_service_description(service)
+        description.title = f"{description.provider_name} - {self.alert.name}"
+        return description
+
+    def get_feature_types(self) -> list[FeatureType]:
+        unseen_by_owner = ObservationUnseen.objects.filter(
+            observation=OuterRef("pk"), user=self.alert.user
+        )
+        return [
+            FeatureType(
+                self.alert.observations().annotate(viewed=~Exists(unseen_by_owner)),
+                fields=[
+                    *observation_wfs_fields(),
+                    # model_attribute only needs to resolve to a real field;
+                    # the value comes from the annotation.
+                    field(
+                        "viewed", model_attribute="id", xsd_class=CustomXsdElementViewed
+                    ),
+                ],
+            )
+        ]

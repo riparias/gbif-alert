@@ -1498,6 +1498,14 @@ class Alert(ObservationFilterSet):
         help_text="The template this alert was copied from, if any (traceability only).",
     )
 
+    # Secret path segment of the alert's read-only WFS feed; NULL while the
+    # feed is disabled. Stored in clear (unlike ApiToken) because the URL is
+    # shown again on every visit of the alert page, and it only exposes this
+    # alert's observations. null=True because unique + blank needs it.
+    feed_token = models.CharField(
+        max_length=64, unique=True, null=True, blank=True, default=None
+    )
+
     class Meta:
         unique_together = [("user", "name")]
 
@@ -1592,6 +1600,15 @@ class Alert(ObservationFilterSet):
     def observations(self) -> QuerySet[Observation]:
         """Return all observations matching this alert"""
         return self._filtered_observations(status_for_user=None)
+
+    def enable_feed(self) -> None:
+        """Give the alert a new feed token; any previous feed URL stops working."""
+        self.feed_token = secrets.token_urlsafe(32)
+        self.save(update_fields=["feed_token"])
+
+    def disable_feed(self) -> None:
+        self.feed_token = None
+        self.save(update_fields=["feed_token"])
 
     def unseen_observations(self) -> QuerySet[Observation]:
         """Return all unseen observations matching this alert"""
