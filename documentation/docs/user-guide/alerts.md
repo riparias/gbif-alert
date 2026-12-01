@@ -145,7 +145,9 @@ observations, with the same Map, Timeline, Species, Datasets and Table tabs as
 the home page, and a panel summarising the alert. The page opens on the
 observations you have not viewed yet; choose **All** under **Observation
 status** to see every matching observation. From there you can also **Mark all
-as viewed**, **Edit this alert** or **Delete this alert**.
+as viewed**, **Edit this alert** or **Delete this alert**, and create a private
+link to open the alert's observations in your GIS or download them (see
+[Open or download one alert's observations](advanced.md#open-or-download-one-alerts-observations)).
 
 ![An alert's page, showing the observations not viewed yet](../assets/img/alerts-not-viewed.png)
 

@@ -2400,6 +2400,82 @@ def test_alert_delete_wrong_user_returns_404(client, alert_data):
     assert Alert.objects.filter(pk=alert.pk).exists()
 
 
+# --- POST/DELETE /api/v2/alerts/{alert_id}/feed/ ---
+
+
+def test_alert_feed_url_is_null_until_enabled(client, alert_data):
+    """Feeds are opt-in: no secret URL may exist for an alert whose owner never
+    asked for one."""
+    client.login(username="alertuser", password="12345")
+    response = client.get(f"/api/v2/alerts/{alert_data['alert'].pk}/")
+    assert response.json()["feedUrl"] is None
+
+
+def test_alert_feed_enable_returns_an_absolute_working_url(client, alert_data):
+    """The URL is pasted as-is into GIS clients and scripts, so it must be
+    absolute, and it must be the one the WFS route actually serves."""
+    alert = alert_data["alert"]
+    client.login(username="alertuser", password="12345")
+    response = client.post(f"/api/v2/alerts/{alert.pk}/feed/")
+    assert response.status_code == 200
+    feed_url = response.json()["feedUrl"]
+    alert.refresh_from_db()
+    assert feed_url == f"http://testserver/api/wfs/alerts/{alert.feed_token}"
+    assert client.get(f"/api/v2/alerts/{alert.pk}/").json()["feedUrl"] == feed_url
+    assert (
+        client.get(f"{feed_url}?SERVICE=WFS&REQUEST=GetCapabilities").status_code == 200
+    )
+
+
+def test_alert_feed_enable_again_regenerates_the_url(client, alert_data):
+    """Enabling an enabled feed is how a leaked URL is replaced: the response
+    carries a new URL, and the old one stops working."""
+    alert = alert_data["alert"]
+    client.login(username="alertuser", password="12345")
+    first = client.post(f"/api/v2/alerts/{alert.pk}/feed/").json()["feedUrl"]
+    second = client.post(f"/api/v2/alerts/{alert.pk}/feed/").json()["feedUrl"]
+    assert first != second
+    assert client.get(f"{first}?SERVICE=WFS&REQUEST=GetCapabilities").status_code == 404
+
+
+def test_alert_feed_disable(client, alert_data):
+    """Disabling removes the token, so the URL is dead and the alert no longer
+    advertises one."""
+    alert = alert_data["alert"]
+    client.login(username="alertuser", password="12345")
+    feed_url = client.post(f"/api/v2/alerts/{alert.pk}/feed/").json()["feedUrl"]
+    response = client.delete(f"/api/v2/alerts/{alert.pk}/feed/")
+    assert response.status_code == 204
+    alert.refresh_from_db()
+    assert alert.feed_token is None
+    assert client.get(f"/api/v2/alerts/{alert.pk}/").json()["feedUrl"] is None
+    assert (
+        client.get(f"{feed_url}?SERVICE=WFS&REQUEST=GetCapabilities").status_code == 404
+    )
+
+
+def test_alert_feed_wrong_user_returns_404(client, alert_data):
+    """Another user must not be able to create, rotate or kill someone else's
+    feed (the token would expose that user's seen/unseen status), and gets the
+    same 404 as for any alert they do not own."""
+    alert = alert_data["alert"]
+    alert.enable_feed()
+    token = alert.feed_token
+    client.login(username="otheruser", password="12345")
+    assert client.post(f"/api/v2/alerts/{alert.pk}/feed/").status_code == 404
+    assert client.delete(f"/api/v2/alerts/{alert.pk}/feed/").status_code == 404
+    alert.refresh_from_db()
+    assert alert.feed_token == token
+
+
+def test_alert_feed_requires_auth(client, alert_data):
+    """Anonymous requests get 401, not a redirect or a 404, like the other
+    alert endpoints, so scripts can tell a missing token from a wrong id."""
+    alert = alert_data["alert"]
+    assert client.post(f"/api/v2/alerts/{alert.pk}/feed/").status_code == 401
+    assert client.delete(f"/api/v2/alerts/{alert.pk}/feed/").status_code == 401
+
+
 # --- GET /api/v2/spa/alerts/suggest-name/ ---
 
 

@@ -17,6 +17,7 @@ from django.db.models import Count, F, Model, QuerySet, Value
 from django.db.models.functions import Coalesce, NullIf, TruncMonth
 from django.http import Http404, HttpRequest
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from django.utils.translation import get_language, gettext as _
 from ninja import File, Form, NinjaAPI, Query, Status
 from ninja.files import UploadedFile
@@ -1298,7 +1299,12 @@ def observation_mark_as_unseen(request: HttpRequest, stable_id: str):
 # --- Alert helpers ---
 
 
-def _alert_to_out(alert: Alert) -> dict:
+def _alert_to_out(request: HttpRequest, alert: Alert) -> dict:
+    feed_url = None
+    if alert.feed_token:
+        feed_url = request.build_absolute_uri(
+            reverse("dashboard:public-api:wfs-alert-feed", args=[alert.feed_token])
+        )
     return {
         "id": alert.pk,
         "name": alert.name,
@@ -1316,6 +1322,7 @@ def _alert_to_out(alert: Alert) -> dict:
             for s in alert.species.all()
         ],
         "lastEmailSentAt": alert.last_email_sent_on,
+        "feedUrl": feed_url,
     }
 
 
@@ -1449,7 +1456,7 @@ def alerts_list(request: HttpRequest):
         .prefetch_related("species", "datasets", "areas", "basis_of_record_filters")
         .order_by("id")
     )
-    return [_alert_to_out(a) for a in alerts]
+    return [_alert_to_out(request, a) for a in alerts]
 
 
 @api_v2.get(
@@ -1476,7 +1483,7 @@ def alert_create(request: HttpRequest, payload: AlertIn):
     errors = _save_alert(alert, payload)
     if errors:
         return Status(422, {"detail": "Validation failed", "errors": errors})
-    return Status(201, _alert_to_out(alert))
+    return Status(201, _alert_to_out(request, alert))
 
 
 @api_v2.post(
@@ -1507,7 +1514,7 @@ def alert_create_from_template(request: HttpRequest, payload: AlertFromTemplateI
     errors = _save_alert(alert, alert_in)
     if errors:
         return Status(422, {"detail": "Validation failed", "errors": errors})
-    return Status(201, _alert_to_out(alert))
+    return Status(201, _alert_to_out(request, alert))
 
 
 @api_v2.get(
@@ -1524,7 +1531,7 @@ def alert_detail(request: HttpRequest, alert_id: int):
         id=alert_id,
         user=request.user,
     )
-    return _alert_to_out(alert)
+    return _alert_to_out(request, alert)
 
 
 @api_v2.put(
@@ -1544,7 +1551,7 @@ def alert_update(request: HttpRequest, alert_id: int, payload: AlertIn):
     errors = _save_alert(alert, payload)
     if errors:
         return Status(422, {"detail": "Validation failed", "errors": errors})
-    return Status(200, _alert_to_out(alert))
+    return Status(200, _alert_to_out(request, alert))
 
 
 @api_v2.delete(
@@ -1556,6 +1563,37 @@ def alert_delete(request: HttpRequest, alert_id: int):
     """Delete an alert. 404 if it does not belong to the current user."""
     alert = get_object_or_404(Alert, id=alert_id, user=request.user)
     alert.delete()
+    return Status(204, None)
+
+
+@api_v2.post(
+    "/alerts/{alert_id}/feed/",
+    response={200: AlertOut, **ERR_401, **ERR_403, **ERR_404},
+    auth=[ApiTokenAuth(), django_auth],
+)
+def alert_feed_enable(request: HttpRequest, alert_id: int):
+    """Turn on the alert's read-only WFS feed, or give it a new URL if it is
+    already on (the previous URL then stops working). The URL is in `feedUrl`."""
+    alert = get_object_or_404(
+        Alert.objects.prefetch_related(
+            "species", "datasets", "areas", "basis_of_record_filters"
+        ),
+        id=alert_id,
+        user=request.user,
+    )
+    alert.enable_feed()
+    return _alert_to_out(request, alert)
+
+
+@api_v2.delete(
+    "/alerts/{alert_id}/feed/",
+    response={204: None, **ERR_401, **ERR_403, **ERR_404},
+    auth=[ApiTokenAuth(), django_auth],
+)
+def alert_feed_disable(request: HttpRequest, alert_id: int):
+    """Turn off the alert's WFS feed; its URL stops working."""
+    alert = get_object_or_404(Alert, id=alert_id, user=request.user)
+    alert.disable_feed()
     return Status(204, None)
 
 

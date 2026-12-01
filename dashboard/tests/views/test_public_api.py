@@ -1,4 +1,5 @@
 import datetime
+import json
 from unittest import mock
 from zoneinfo import ZoneInfo
 
@@ -9,6 +10,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from dashboard.models import (
+    Alert,
     Area,
     BasisOfRecord,
     DataImport,
@@ -1180,3 +1182,154 @@ def test_observations_json_unknown_status_means_no_status_filter(
         "results"
     ]
     assert len(bogus) == len(all_results)
+
+
+def _alert_feed_features(client, feed_token: str, extra: str = "") -> dict:
+    """GetFeature on an alert feed as GeoJSON, keyed by gbif_id (a string field)."""
+    url = reverse("dashboard:public-api:wfs-alert-feed", args=[feed_token])
+    response = client.get(
+        f"{url}?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0"
+        f"&TYPENAMES=app:observation&outputFormat=geojson{extra}"
+    )
+    assert response.status_code == 200, response.content
+    body = b"".join(response.streaming_content)
+    features = json.loads(body)["features"]
+    return {f["properties"]["gbif_id"]: f["properties"] for f in features}
+
+
+def _feed_alert(user, species, **kwargs) -> Alert:
+    alert = Alert.objects.create(user=user, name="Feed alert", **kwargs)
+    alert.species.set(species)
+    alert.enable_feed()
+    return alert
+
+
+def test_alert_feed_serves_only_the_alert_observations(public_api_data, client):
+    """The feed is the alert's filter applied to the WFS: observations of other
+    species must not leak in, or the export would not match the alert page."""
+    alert = _feed_alert(
+        public_api_data["area_owner"], [public_api_data["first_species"]]
+    )
+    assert set(_alert_feed_features(client, alert.feed_token)) == {"1"}
+
+
+def test_alert_feed_viewed_column_is_the_owner_status(public_api_data, client):
+    """`viewed` reflects the alert owner's seen/unseen status (so GIS users can
+    style or triage new observations), not another user's."""
+    # another_user has obs1 and obs3 unseen, obs2 seen; area_owner has all
+    # three unseen, which must not affect another_user's feed.
+    alert = _feed_alert(
+        public_api_data["another_user"],
+        [public_api_data["first_species"], public_api_data["second_species"]],
+    )
+    features = _alert_feed_features(client, alert.feed_token)
+    assert {gbif_id: f["viewed"] for gbif_id, f in features.items()} == {
+        "1": False,
+        "2": True,
+        "3": False,
+    }
+
+
+def test_alert_feed_csv_includes_viewed(public_api_data, client):
+    """CSV is the "simple download" route for non-GIS users; it goes through a
+    different gisserver renderer than GeoJSON, so the annotation-backed column
+    is checked there too."""
+    alert = _feed_alert(
+        public_api_data["another_user"], [public_api_data["second_species"]]
+    )
+    url = reverse("dashboard:public-api:wfs-alert-feed", args=[alert.feed_token])
+    response = client.get(
+        f"{url}?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0"
+        "&TYPENAMES=app:observation&outputFormat=csv"
+    )
+    assert response.status_code == 200
+    lines = b"".join(response.streaming_content).decode().strip().splitlines()
+    header = [h.strip('"') for h in lines[0].split(",")]
+    assert "viewed" in header
+    assert len(lines) == 3  # header + obs2 + obs3
+
+
+def test_alert_feed_does_not_change_seen_status(public_api_data, client):
+    """A GIS client refreshes its layers in the background: reading the feed
+    must never mark observations as viewed, or it would wipe the triage list."""
+    alert = _feed_alert(
+        public_api_data["area_owner"],
+        [public_api_data["first_species"], public_api_data["second_species"]],
+    )
+    before = set(ObservationUnseen.objects.values_list("observation_id", "user_id"))
+    _alert_feed_features(client, alert.feed_token)
+    after = set(ObservationUnseen.objects.values_list("observation_id", "user_id"))
+    assert before == after
+
+
+def test_alert_feed_url_dies_on_regenerate_and_disable(public_api_data, client):
+    """The token is the only credential, so regenerating (after a leak) must
+    kill the old URL, and disabling must kill the feed altogether."""
+    alert = _feed_alert(
+        public_api_data["area_owner"], [public_api_data["first_species"]]
+    )
+    old_token = alert.feed_token
+    alert.enable_feed()
+    assert alert.feed_token != old_token
+
+    def status(token):
+        url = reverse("dashboard:public-api:wfs-alert-feed", args=[token])
+        return client.get(f"{url}?SERVICE=WFS&REQUEST=GetCapabilities").status_code
+
+    assert status(old_token) == 404
+    assert status(alert.feed_token) == 200
+
+    new_token = alert.feed_token
+    alert.disable_feed()
+    assert status(new_token) == 404
+
+
+def test_alert_feed_capabilities_title_names_the_alert(public_api_data, client):
+    """QGIS shows the service title when adding the connection; naming the
+    alert tells several feeds apart."""
+    alert = _feed_alert(
+        public_api_data["area_owner"], [public_api_data["first_species"]]
+    )
+    url = reverse("dashboard:public-api:wfs-alert-feed", args=[alert.feed_token])
+    body = client.get(f"{url}?SERVICE=WFS&REQUEST=GetCapabilities").content.decode()
+    assert "Feed alert" in body
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [Alert.AREA_FILTER_INSIDE, Alert.AREA_FILTER_APPROACHING, Alert.AREA_FILTER_BOTH],
+)
+def test_alert_feed_matches_alert_observations_in_every_area_mode(
+    public_api_data, client, mode
+):
+    """The area modes build different querysets (approaching/both use DISTINCT
+    and distance lookups); each must survive gisserver's own projection and
+    filtering, including a BBOX filter, and still match alert.observations()."""
+    alert = _feed_alert(
+        public_api_data["area_owner"],
+        [public_api_data["first_species"], public_api_data["second_species"]],
+        area_filter_mode=mode,
+        approaching_distance_km=100,
+    )
+    alert.areas.set([public_api_data["public_area_andenne"]])
+    expected = set(alert.observations().values_list("gbif_id", flat=True))
+    assert expected  # an empty set would make the BBOX checks below vacuous
+    assert set(_alert_feed_features(client, alert.feed_token)) == expected
+
+    # A BBOX around Belgium (in the data SRID) keeps everything; one far away keeps nothing.
+    assert (
+        set(
+            _alert_feed_features(
+                client,
+                alert.feed_token,
+                "&BBOX=220000,6300000,780000,6800000,urn:ogc:def:crs:EPSG::3857",
+            )
+        )
+        == expected
+    )
+    assert (
+        _alert_feed_features(
+            client, alert.feed_token, "&BBOX=0,0,1000,1000,urn:ogc:def:crs:EPSG::3857"
+        )
+        == {}
+    )

@@ -62,6 +62,11 @@ public_api_urls = [
         "wfs/observations", views.ObservationsWFSView.as_view(), name="wfs-observations"
     ),
     path(
+        "wfs/alerts/<str:feed_token>",
+        views.AlertFeedWFSView.as_view(),
+        name="wfs-alert-feed",
+    ),
+    path(
         "filtered-observations/counter",
         views.filtered_observations_counter_json,
         name="filtered-observations-counter",

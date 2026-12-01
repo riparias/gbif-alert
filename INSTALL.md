@@ -241,7 +241,7 @@ stack and puts every service single-homed on the external `dokploy-network`.
 All operationally-significant settings live in `.env`. Highlights:
 
 - **Branding**: `SITE_NAME`, `PRIMEVUE_PRIMARY_PALETTE`.
-- **Web workers**: `GUNICORN_WORKERS` (default `3`) is the number of gunicorn worker processes in the `gbif-alert` container. The usual rule is two per CPU core plus one.
+- **Web workers**: `GUNICORN_WORKERS` (default `3`) is the number of gunicorn worker processes in the `gbif-alert` container. The usual rule is two per CPU core plus one. Each worker serves up to 4 requests at once (threads), so a long export does not block the others.
 - **Map default view**: `MAP_INITIAL_ZOOM`, `MAP_INITIAL_LAT`, `MAP_INITIAL_LON`.
 - **Languages**: `ENABLED_LANGUAGES` (comma-separated subset of `en,fr,nl,nb,pt`;
   `nb` is Norwegian Bokmal, `pt` European Portuguese).

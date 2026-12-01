@@ -87,7 +87,7 @@ onUnmounted(() => {
 
     <div v-else-if="alert" class="sidebar-layout">
         <ResponsiveSidebar :trigger-label="t('message.alertDetails')">
-            <AlertSidebar :alert="alert" />
+            <AlertSidebar v-model:alert="alert" />
 
             <!-- Triage is the reason to open an alert on a phone, so its two
                  controls stay on the bar rather than inside the drawer. -->

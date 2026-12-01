@@ -106,10 +106,18 @@ EXPOSE 8000
 # filter params are compactly encoded (see dashboard/id_lists.py) so this is
 # headroom rather than the fix: an instance whose alerts select many hundreds
 # of species should still fit well under 4094.
+#
+# gthread workers rather than the default sync ones: a sync worker that spends
+# longer than --timeout (30 s) on one request is killed mid-response, and a
+# large alert feed export (CSV/GeoJSON, streamed) can take that long. The client
+# then gets HTTP 200 and a silently truncated file. A gthread worker's main loop
+# keeps reporting to the arbiter while its threads serve long requests.
 CMD python manage.py clear_stale_import_maintenance; \
     exec gunicorn djangoproject.wsgi \
         --bind 0.0.0.0:8000 \
         --workers ${GUNICORN_WORKERS:-3} \
+        --worker-class gthread \
+        --threads 4 \
         --limit-request-line 8190 \
         --access-logfile - \
         --error-logfile -

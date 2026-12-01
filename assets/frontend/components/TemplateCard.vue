@@ -33,7 +33,7 @@ const description = computed(() => pickByLocale(props.template.descriptions, loc
 // speciesDetails/areaIds/areaFilterMode/approachingDistanceKm to build
 // areaDescription. AlertTemplateOut carries the same values for those fields,
 // so we adapt it with harmless placeholders for the fields it doesn't have
-// (name/emailNotificationsFrequency/notViewedCount/lastEmailSentAt) rather than
+// (name/emailNotificationsFrequency/notViewedCount/lastEmailSentAt/feedUrl) rather than
 // re-implementing the area-formatting logic here.
 const alertLike = computed<AlertOut>(() => ({
     id: props.template.id,
@@ -49,6 +49,7 @@ const alertLike = computed<AlertOut>(() => ({
     notViewedCount: 0,
     speciesDetails: props.template.speciesDetails,
     lastEmailSentAt: null,
+    feedUrl: null,
 }));
 
 const { areaDescription } = useAlertMeta(() => alertLike.value);
