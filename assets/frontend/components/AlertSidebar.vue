@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "primevue/usetoast";
 import Button from "primevue/button";
+import InputText from "primevue/inputtext";
 import Tag from "primevue/tag";
 import SpeciesName from "./SpeciesName.vue";
 import ObservationStatusToggle from "./ObservationStatusToggle.vue";
@@ -22,6 +23,10 @@ type AlertOut = components["schemas"]["AlertOut"];
 
 const props = defineProps<{
     alert: AlertOut;
+}>();
+
+const emit = defineEmits<{
+    (e: "update:alert", alert: AlertOut): void;
 }>();
 
 const { t, locale } = useI18n();
@@ -78,6 +83,67 @@ async function publishAsTemplate() {
     } finally {
         publishing.value = false;
     }
+}
+
+// --- GIS feed (a secret per-alert WFS URL, which also serves CSV/GeoJSON) ---
+
+const feedBusy = ref(false);
+
+function feedDownloadUrl(outputFormat: "csv" | "geojson"): string {
+    return (
+        `${props.alert.feedUrl}?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature` +
+        `&TYPENAMES=app:observation&outputFormat=${outputFormat}`
+    );
+}
+
+// POST turns the feed on, or replaces its URL when it is already on.
+async function requestFeed() {
+    feedBusy.value = true;
+    try {
+        const res = await fetch(`/api/v2/alerts/${props.alert.id}/feed/`, {
+            method: "POST",
+            headers: { "X-CSRFToken": getCsrf() },
+        });
+        if (res.ok) emit("update:alert", await res.json());
+    } finally {
+        feedBusy.value = false;
+    }
+}
+
+function confirmRegenerateFeed() {
+    confirm.require({
+        message: t("message.feedRegenerateConfirm"),
+        header: props.alert.name,
+        acceptLabel: t("message.yesImSure"),
+        rejectLabel: t("message.cancel"),
+        accept: requestFeed,
+    });
+}
+
+function confirmDisableFeed() {
+    confirm.require({
+        message: t("message.feedDisableConfirm"),
+        header: props.alert.name,
+        acceptLabel: t("message.yesImSure"),
+        rejectLabel: t("message.cancel"),
+        accept: async () => {
+            feedBusy.value = true;
+            try {
+                const res = await fetch(`/api/v2/alerts/${props.alert.id}/feed/`, {
+                    method: "DELETE",
+                    headers: { "X-CSRFToken": getCsrf() },
+                });
+                if (res.ok) emit("update:alert", { ...props.alert, feedUrl: null });
+            } finally {
+                feedBusy.value = false;
+            }
+        },
+    });
+}
+
+async function copyFeedUrl() {
+    await navigator.clipboard?.writeText(props.alert.feedUrl ?? "").catch(() => {});
+    toast.add({ severity: "success", summary: t("message.apiTokenCopied"), life: 2000 });
 }
 
 const formattedCount = computed(() =>
@@ -231,6 +297,74 @@ function showDatasetsTab() {
             </div>
         </div>
 
+        <!-- GIS / download section -->
+        <div v-if="isAuthenticated" class="sidebar-section feed-section">
+            <div class="sidebar-section-heading">
+                <i class="pi pi-download" />{{ t("message.feedSectionTitle") }}
+            </div>
+            <p class="feed-text">{{ t("message.feedIntro") }}</p>
+            <Button
+                v-if="!alert.feedUrl"
+                :label="t('message.feedEnable')"
+                icon="pi pi-link"
+                size="small"
+                outlined
+                class="action-btn"
+                :loading="feedBusy"
+                @click="requestFeed"
+            />
+            <template v-else>
+                <div class="filter-group">
+                    <label for="alert-feed-url">{{ t("message.feedUrlLabel") }}</label>
+                    <div class="feed-url-row">
+                        <InputText
+                            id="alert-feed-url"
+                            :model-value="alert.feedUrl"
+                            readonly
+                            size="small"
+                            class="feed-url-input"
+                            @focus="($event.target as HTMLInputElement).select()"
+                        />
+                        <Button
+                            icon="pi pi-copy"
+                            size="small"
+                            severity="secondary"
+                            :aria-label="t('message.copy')"
+                            @click="copyFeedUrl"
+                        />
+                    </div>
+                </div>
+                <div class="feed-downloads">
+                    <a :href="feedDownloadUrl('csv')" download
+                        ><i class="pi pi-file" /> {{ t("message.feedDownloadCsv") }}</a
+                    >
+                    <a :href="feedDownloadUrl('geojson')" download
+                        ><i class="pi pi-map" /> {{ t("message.feedDownloadGeoJson") }}</a
+                    >
+                </div>
+                <p class="feed-text muted">{{ t("message.feedPrivacyNote") }}</p>
+                <div class="feed-buttons">
+                    <Button
+                        :label="t('message.feedRegenerate')"
+                        icon="pi pi-refresh"
+                        size="small"
+                        outlined
+                        :disabled="feedBusy"
+                        @click="confirmRegenerateFeed"
+                    />
+                    <Button
+                        :label="t('message.feedDisable')"
+                        icon="pi pi-times"
+                        size="small"
+                        severity="danger"
+                        outlined
+                        :disabled="feedBusy"
+                        @click="confirmDisableFeed"
+                    />
+                </div>
+            </template>
+        </div>
+
         <!-- Edit / Delete buttons -->
         <div v-if="isAuthenticated" class="sidebar-actions">
             <Button
@@ -361,6 +495,49 @@ function showDatasetsTab() {
 .action-btn {
     width: 100%;
     justify-content: center;
+}
+
+.feed-text {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #cbd5e1; /* slate-300 */
+}
+
+.feed-url-row {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.feed-url-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.75rem;
+}
+
+.feed-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+}
+
+.feed-downloads a {
+    color: var(--p-primary-color);
+    text-decoration: none;
+}
+
+.feed-downloads a:hover {
+    text-decoration: underline;
+}
+
+.feed-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.feed-buttons > * {
+    flex: 1;
 }
 
 .mark-all-btn {

@@ -145,6 +145,20 @@ export const messages = {
             email: "Email address",
             errorPostingComment: "An error occurred while posting your comment.",
             everywhere: "Everywhere",
+            feedDisable: "Disable link",
+            feedDisableConfirm:
+                "Disable this link? GIS layers, downloads and scripts using it will stop working.",
+            feedDownloadCsv: "Download CSV",
+            feedDownloadGeoJson: "Download GeoJSON",
+            feedEnable: "Create a link",
+            feedIntro:
+                "Use this alert's observations as a live layer in a GIS such as QGIS, or download them as CSV or GeoJSON.",
+            feedPrivacyNote:
+                "Anyone with this link can see this alert's observations and which ones you have viewed. Create a new link if it leaks.",
+            feedRegenerate: "New link",
+            feedRegenerateConfirm: "Create a new link? The current one will stop working.",
+            feedSectionTitle: "GIS & download",
+            feedUrlLabel: "WFS link (add it to your GIS as a WFS connection)",
             filterByTags: "Filter by tags:",
             filterByTagsHint:
                 "Tags narrow the list below. To select the listed entries, tick the checkbox in the table header.",
@@ -500,6 +514,20 @@ export const messages = {
             errorPostingComment:
                 "Une erreur est survenue lors de la publication de votre commentaire.",
             everywhere: "Partout",
+            feedDisable: "Désactiver le lien",
+            feedDisableConfirm:
+                "Désactiver ce lien ? Les couches SIG, téléchargements et scripts qui l'utilisent cesseront de fonctionner.",
+            feedDownloadCsv: "Télécharger en CSV",
+            feedDownloadGeoJson: "Télécharger en GeoJSON",
+            feedEnable: "Créer un lien",
+            feedIntro:
+                "Utilisez les observations de cette alerte comme couche dynamique dans un SIG tel que QGIS, ou téléchargez-les en CSV ou GeoJSON.",
+            feedPrivacyNote:
+                "Toute personne disposant de ce lien peut voir les observations de cette alerte et celles que vous avez consultées. Créez un nouveau lien en cas de fuite.",
+            feedRegenerate: "Nouveau lien",
+            feedRegenerateConfirm: "Créer un nouveau lien ? Le lien actuel cessera de fonctionner.",
+            feedSectionTitle: "SIG et téléchargement",
+            feedUrlLabel: "Lien WFS (à ajouter dans votre SIG comme connexion WFS)",
             filterByTags: "Filtrer par tags :",
             filterByTagsHint:
                 "Les tags restreignent la liste ci-dessous. Pour sélectionner les entrées listées, cochez la case dans l'en-tête du tableau.",
@@ -854,6 +882,20 @@ export const messages = {
             email: "E-mailadres",
             errorPostingComment: "Er is een fout opgetreden bij het plaatsen van uw reactie.",
             everywhere: "Overal",
+            feedDisable: "Link uitschakelen",
+            feedDisableConfirm:
+                "Deze link uitschakelen? GIS-lagen, downloads en scripts die hem gebruiken, werken dan niet meer.",
+            feedDownloadCsv: "CSV downloaden",
+            feedDownloadGeoJson: "GeoJSON downloaden",
+            feedEnable: "Link aanmaken",
+            feedIntro:
+                "Gebruik de waarnemingen van deze alert als live laag in een GIS zoals QGIS, of download ze als CSV of GeoJSON.",
+            feedPrivacyNote:
+                "Iedereen met deze link kan de waarnemingen van deze alert zien, en welke je al bekeken hebt. Maak een nieuwe link aan als hij uitlekt.",
+            feedRegenerate: "Nieuwe link",
+            feedRegenerateConfirm: "Een nieuwe link aanmaken? De huidige link werkt dan niet meer.",
+            feedSectionTitle: "GIS en download",
+            feedUrlLabel: "WFS-link (voeg hem in je GIS toe als WFS-verbinding)",
             filterByTags: "Filter op labels:",
             filterByTagsHint:
                 "Labels beperken de lijst hieronder. Vink het vakje in de tabelkop aan om de getoonde items te selecteren.",
@@ -1204,6 +1246,20 @@ export const messages = {
             email: "E-postadresse",
             errorPostingComment: "Det oppsto en feil da kommentaren din skulle publiseres.",
             everywhere: "Overalt",
+            feedDisable: "Deaktiver lenken",
+            feedDisableConfirm:
+                "Deaktivere denne lenken? GIS-lag, nedlastinger og skript som bruker den, vil slutte å virke.",
+            feedDownloadCsv: "Last ned CSV",
+            feedDownloadGeoJson: "Last ned GeoJSON",
+            feedEnable: "Lag en lenke",
+            feedIntro:
+                "Bruk observasjonene i dette varselet som et levende lag i et GIS som QGIS, eller last dem ned som CSV eller GeoJSON.",
+            feedPrivacyNote:
+                "Alle som har denne lenken, kan se observasjonene i dette varselet og hvilke du har sett. Lag en ny lenke hvis den kommer på avveie.",
+            feedRegenerate: "Ny lenke",
+            feedRegenerateConfirm: "Lage en ny lenke? Den nåværende lenken vil slutte å virke.",
+            feedSectionTitle: "GIS og nedlasting",
+            feedUrlLabel: "WFS-lenke (legg den til i GIS-et ditt som en WFS-tilkobling)",
             filterByTags: "Filtrer etter emneord:",
             filterByTagsHint:
                 "Emneord avgrenser listen nedenfor. Huk av boksen i tabelloverskriften for å velge oppføringene som vises.",
@@ -1558,6 +1614,20 @@ export const messages = {
             email: "Endereço de e-mail",
             errorPostingComment: "Ocorreu um erro ao publicar o seu comentário.",
             everywhere: "Em todo o lado",
+            feedDisable: "Desativar link",
+            feedDisableConfirm:
+                "Desativar este link? As camadas SIG, transferências e scripts que o utilizam deixarão de funcionar.",
+            feedDownloadCsv: "Transferir CSV",
+            feedDownloadGeoJson: "Transferir GeoJSON",
+            feedEnable: "Criar um link",
+            feedIntro:
+                "Use as observações deste alerta como camada dinâmica num SIG como o QGIS, ou transfira-as em CSV ou GeoJSON.",
+            feedPrivacyNote:
+                "Qualquer pessoa com este link pode ver as observações deste alerta e quais já viu. Crie um novo link se ele for divulgado.",
+            feedRegenerate: "Novo link",
+            feedRegenerateConfirm: "Criar um novo link? O link atual deixará de funcionar.",
+            feedSectionTitle: "SIG e transferência",
+            feedUrlLabel: "Link WFS (adicione-o ao seu SIG como ligação WFS)",
             filterByTags: "Filtrar por etiquetas:",
             filterByTagsHint:
                 "As etiquetas restringem a lista abaixo. Para selecionar as entradas listadas, assinale a caixa no cabeçalho da tabela.",
