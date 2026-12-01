@@ -1,8 +1,8 @@
 # Going further
 
 Ways to use a GBIF Alert site's data outside the site itself: links that open a
-ready-filtered view, the observations in your GIS, the original data on GBIF,
-and the API for scripts and applications.
+ready-filtered view, the observations in your GIS (all of them, or one alert's),
+the original data on GBIF, and the API for scripts and applications.
 
 ## Link to a filtered view
 
@@ -56,6 +56,38 @@ site at `/observation/<stable_id>`.
 
 The layer is live: reload it in QGIS to get the observations from the latest
 data import.
+
+## Open or download one alert's observations
+
+Each of your alerts can also have its own private link, which serves only the
+observations matching that alert. Use it to follow an alert in QGIS or ArcGIS,
+or to download its observations as a spreadsheet.
+
+1. Open the alert's page (**My alerts > View alert observations**).
+2. In the panel summarising the alert, under **GIS & download**, click **Create
+   a link**.
+3. Copy the **WFS link** with the copy button next to it.
+
+To open it in QGIS, add a WFS connection as in
+[Open the observations in QGIS](#open-the-observations-in-qgis), with this link as
+the **URL**. To download the observations instead, click **Download CSV** (opens
+in a spreadsheet) or **Download GeoJSON** (opens in most GIS software).
+
+The link gives the same fields as the site-wide layer, plus a `viewed` column:
+`true` for the observations you have already viewed on the site, `false` for
+the others. Opening the link or downloading never marks anything as viewed.
+
+The link always follows the alert as it is now: if you edit the alert, the link
+serves the new selection, and it gets the latest data at each import.
+
+!!! warning "Keep the link private"
+    Anyone who has the link can see the alert's observations and which ones you
+    have viewed, without signing in. Share it only with people who should see
+    that. If it has been shared too widely, click **New link**: the old link
+    stops working at once, and you give the new one to whoever still needs it.
+    **Disable link** turns it off altogether.
+
+A large alert can take half a minute or more to download.
 
 ## Get the original data from GBIF
 
