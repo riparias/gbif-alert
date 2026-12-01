@@ -14,6 +14,9 @@
   unverified simply have no verification status from their publisher. A
   question mark next to the verification filter explains where the value
   comes from.
+- Each alert can now get a private link (alert page, "GIS & download") to load
+  its observations in QGIS or ArcGIS over WFS, or to download them as CSV or
+  GeoJSON (#271). A `viewed` column shows which ones you have already seen.
 
 # 2.13.0 (2026-11-23)
 

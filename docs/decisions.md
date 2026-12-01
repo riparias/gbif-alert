@@ -566,3 +566,8 @@ expresses the ownership.
 **What:** UI and alert choice labels say "Not marked as verified"; a reusable `FieldHelp` question-mark tooltip next to the verification filter names `identificationVerificationStatus` (#469, #472).
 **Why:** Most records are only "unverified" because the publisher left the field empty, which readers took as a data quality problem.
 **Rejected:** A third `unknown` class (data model and filter value change), help text on every field (#472: only where needed).
+
+## 2026-12-01 - Per-alert WFS feed behind a secret URL (#271)
+**What:** each alert can get an opt-in, rotatable capability URL serving its observations over WFS/CSV/GeoJSON with a `viewed` column; gunicorn moves to gthread workers so long streamed exports are not killed mid-file.
+**Why:** GIS tools cannot log in, and a sync worker past its timeout truncated large exports while still answering HTTP 200.
+**Rejected:** API-token auth on the WFS (QGIS cannot send it easily); a raised gunicorn timeout (only moves the limit).
