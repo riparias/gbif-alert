@@ -508,6 +508,8 @@ class AlertOut(Schema):
     notViewedCount: int
     speciesDetails: list[AlertSpeciesOut]
     lastEmailSentAt: datetime.datetime | None
+    # The alert's WFS feed URL (also serves CSV/GeoJSON); None while disabled.
+    feedUrl: str | None
 
 
 class AlertTemplateOut(Schema):
