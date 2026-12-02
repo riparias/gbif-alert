@@ -1,4 +1,4 @@
-# Unreleased
+# 2.14.0 (2026-12-02)
 
 - The search box of the species, dataset and area filters now forgives typos
   ("Procyon lotro" finds *Procyon lotor*) and ignores accents (#433). Near
