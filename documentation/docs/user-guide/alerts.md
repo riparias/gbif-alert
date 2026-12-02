@@ -6,12 +6,12 @@ email.
 
 ## Create an account
 
-Click **Sign up** in the top bar. You need a username, an email address and a
-password; your first and last names are optional. Then use **Sign in** whenever
-you come back.
+Click **Log in** in the top bar, then **Sign up** on the login page. You need a
+username, an email address and a password; your first and last names are
+optional. Then use **Log in** whenever you come back.
 
-Once you are signed in, the top bar gains **My alerts**, and your username
-opens your menu: **My profile**, **API tokens** (see
+Once you are signed in, the top bar gains **My alerts**, and the user icon at
+its right end opens your menu: **My profile**, **API tokens** (see
 [Use the API](advanced.md#use-the-api)), **Change password**, **My alerts**, **My
 user-specific areas** and **Sign out**.
 
@@ -117,7 +117,8 @@ The settings are the same as the filters on the home page (see
   as on the home page.
 - **Datasets to include** and **Basis of record to include**: leave empty for
   all of them.
-- **Verification filter**: all observations, verified only, or unverified only.
+- **Verification filter**: all observations, verified only, or only the ones
+  not marked as verified (see [Status](explore.md#status)).
 - **Alert notifications frequency**: **Daily**, **Weekly**, **Monthly** or **No
   emails** (see [Emails](#emails)).
 

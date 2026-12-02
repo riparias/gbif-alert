@@ -30,11 +30,15 @@ count to jump to that tab.
 
 In the top bar:
 
-- **Scientific names / Vernacular names** switches how species are named
-  everywhere on the site.
-- **EN** changes the language.
+- **Explore** brings you back to the home page.
+- **What's new** has the site's news. A red dot means there is news you have
+  not read yet.
 - **About** explains what the site is for (**About this site**) and where its
-  data comes from (**About the data**). **What's new** has the site's news.
+  data comes from (**About the data**).
+- **Use scientific names** switches how species are named everywhere on the
+  site: scientific names when on, vernacular names when off.
+- The globe, followed by a language code such as **EN**, changes the language.
+  It only appears on sites offered in more than one language.
 
 ## Filtering
 
@@ -111,17 +115,19 @@ records reached this site.
 ### Status
 
 The **Verification filter** shows **All** observations, **Verified only**, or
-**Unverified only**.
+only the ones **Not marked as verified**.
 
 An observation is verified when its publisher has marked the record on GBIF as
-validated, usually by an expert. Records without such a mark count as
-unverified. The site's managers can also decide that every record from a given
-dataset is always, or never, verified: the observation details say so when that
-applies.
+validated, usually by an expert, in its `identificationVerificationStatus`
+field. Records where the publisher left that field empty count as not marked
+as verified, and most of them are in that case. The question mark next to the
+filter recalls this. The site's managers can also decide that every record from a
+given dataset is always, or never, verified: hovering the verification status
+in the observation details says so when that applies.
 
-Unverified does not mean wrong. Many unverified records are correct, but nobody
-has checked them yet, and the first records of a species arriving somewhere are
-often in that state.
+Not marked as verified does not mean wrong. Many such records are correct, but
+nobody has checked them, or the publisher does not record it, and the first
+records of a species arriving somewhere are often in that state.
 
 ## The results
 
@@ -170,10 +176,21 @@ the map, to open its details.
 
 ![The details of one observation](../assets/img/explore-observation.png){ width="480" }
 
-- **GBIF ID** links to the record on GBIF, and **References**, when present, to
-  the original record on the platform that published it.
-- **Verified** says whether the observation is verified and why (see
-  [Status](#status)).
+The details open with what matters most:
+
+- The species, and next to it a button with the record's **GBIF ID** that opens
+  it on GBIF.
+- The **Date** of the observation, with how long ago that was, and the
+  **Individual count**.
+- Whether the observation is **Verified** or **Not marked as verified**, with
+  the status given by its publisher, if any (see [Status](#status)), and its
+  basis of record.
+
+The **Source** section below says where the record comes from:
+
+- **Dataset**, linking to the dataset on GBIF, and **Recorded by**.
+- **References**, when present, links to the original record on the platform
+  that published it.
 - **First imported during** is when the observation first reached this site.
   The site downloads new data from GBIF regularly, and each download is a data
   import.
