@@ -1,5 +1,9 @@
 # Unreleased
 
+- When `import_observations` refuses to run because of retired or missing COL
+  XR keys, the admin email is now a readable list of species (without a
+  traceback) showing which keys `update_col_taxon_keys` will repair and which
+  need a manual edit.
 - Superusers can run `update_col_taxon_keys`, `populate_vernacular_names` and
   `populate_species_images` from the admin, with live output, without shell
   access. Docker deployments need the new `rqworker-admin` service.

@@ -54,6 +54,20 @@ def successor_of_retired_key(retired_key: str) -> ColMatchResult:
     )
 
 
+def replacement_for_retired_key(species: Species, retired_key: str) -> ColMatchResult:
+    """Find the key this command replaces a species' retired COL XR key with.
+
+    The legacy key's match comes first, as GBIF's own mapping; ChecklistBank's
+    successor is the fallback for a species without one. The import preflight
+    calls this too, so the replacement its error announces is the one this
+    command will write. Raises requests.RequestException or ValueError on a
+    GBIF or ChecklistBank error.
+    """
+    if species.gbif_taxon_key is not None:
+        return match_col_key(species.gbif_taxon_key)
+    return successor_of_retired_key(retired_key)
+
+
 class Command(BaseCommand):
     help = (
         "Fill blank COL XR taxon keys and replace the ones Catalogue of Life retired."
@@ -126,12 +140,15 @@ class Command(BaseCommand):
         for i, species in enumerate(to_resolve, 1):
             self.stdout.write(f"  [{i}/{len(to_resolve)}] {species.name}")
             try:
-                if species.gbif_taxon_key is not None:
-                    result = match_col_key(species.gbif_taxon_key)
+                if species.pk in retired_keys:
+                    result = replacement_for_retired_key(
+                        species, retired_keys[species.pk]
+                    )
                 else:
-                    # Only a species with a retired key gets here: one with neither key
-                    # is in no_taxon_key, not in to_resolve.
-                    result = successor_of_retired_key(retired_keys[species.pk])
+                    # A blank-key species with no legacy key is in
+                    # no_taxon_key, not in to_resolve.
+                    assert species.gbif_taxon_key is not None
+                    result = match_col_key(species.gbif_taxon_key)
             except (requests.RequestException, ValueError) as exc:
                 # A transient GBIF/network/parse error for one species must not
                 # abort the whole run - record it and keep going.
