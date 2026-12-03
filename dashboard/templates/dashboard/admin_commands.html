@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrahead %}
+  {{ block.super }}
+  {# Reload while a run is waiting or running, so its log grows on screen. #}
+  {% if active %}<meta http-equiv="refresh" content="5">{% endif %}
+{% endblock %}
+
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Home</a> &rsaquo; Management commands
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    {% if not has_worker %}
+      <p class="errornote">
+        No worker is listening on the "admin" queue: commands will wait until
+        one starts (the <code>rqworker-admin</code> service).
+      </p>
+    {% endif %}
+
+    <p>
+      Each command runs in the background; this page shows its output as it
+      goes. Use "dry run" first to see what would change.
+    </p>
+
+    {% for name, flags in commands %}
+      <form method="post" style="margin-bottom: 1em">
+        {% csrf_token %}
+        <input type="hidden" name="command" value="{{ name }}">
+        <input type="submit" value="Run {{ name }}">
+        {% for flag in flags %}
+          <label style="margin-left: 1em">
+            <input type="checkbox" name="{{ flag }}" value="1"
+                   {% if flag == "dry_run" %}checked{% endif %}>
+            {{ flag }}
+          </label>
+        {% endfor %}
+      </form>
+    {% endfor %}
+
+    <h2>Recent runs</h2>
+    {% if runs %}
+      <table style="width: 100%">
+        <thead>
+          <tr><th>Command</th><th>Flags</th><th>By</th><th>Queued (UTC)</th><th>Ended (UTC)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for run in runs %}
+            {% with status=run.get_status.value %}
+              <tr>
+                <td>{{ run.args.0 }}</td>
+                <td>{{ run.args.1|join:", "|default:"-" }}</td>
+                <td>{{ run.meta.requested_by }}</td>
+                <td>{{ run.enqueued_at|date:"Y-m-d H:i:s" }}</td>
+                <td>{{ run.ended_at|date:"Y-m-d H:i:s"|default:"-" }}</td>
+                <td>{{ status }}</td>
+              </tr>
+              <tr>
+                <td colspan="6">
+                  <details {% if status == "started" or status == "failed" %}open{% endif %}>
+                    <summary>Output</summary>
+                    <pre style="max-height: 30em; overflow: auto">{{ run.meta.log|default:"(no output yet)" }}</pre>
+                    {% if status == "failed" %}
+                      <pre style="max-height: 30em; overflow: auto">{{ run.latest_result.exc_string }}</pre>
+                    {% endif %}
+                  </details>
+                </td>
+              </tr>
+            {% endwith %}
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No runs in the last 30 days.</p>
+    {% endif %}
+  </div>
+{% endblock %}
