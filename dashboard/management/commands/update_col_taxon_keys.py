@@ -96,9 +96,19 @@ class Command(BaseCommand):
         retired_keys: dict[int, str] = {}
         retired_no_legacy_key = []
         not_accepted = []
-        for species in Species.objects.exclude(
-            Q(gbif_col_taxon_key__isnull=True) | Q(gbif_col_taxon_key="")
-        ).order_by("name"):
+        # One progress line per species, written before its HTTP call(s): the
+        # report below only comes at the end, and a run started from the admin
+        # shows this output live - without it the log stays empty for minutes.
+        with_key = list(
+            Species.objects.exclude(
+                Q(gbif_col_taxon_key__isnull=True) | Q(gbif_col_taxon_key="")
+            ).order_by("name")
+        )
+        self.stdout.write(f"Checking {len(with_key)} existing COL keys at GBIF:")
+        for i, species in enumerate(with_key, 1):
+            self.stdout.write(
+                f"  [{i}/{len(with_key)}] {species.name} ({species.gbif_col_taxon_key})"
+            )
             try:
                 status = col_key_status(species.gbif_col_taxon_key)
             except (requests.RequestException, ValueError) as exc:
@@ -112,7 +122,9 @@ class Command(BaseCommand):
                     (species, status, accepted_col_key(species.gbif_col_taxon_key))
                 )
 
-        for species in to_resolve:
+        self.stdout.write(f"Resolving {len(to_resolve)} missing or retired keys:")
+        for i, species in enumerate(to_resolve, 1):
+            self.stdout.write(f"  [{i}/{len(to_resolve)}] {species.name}")
             try:
                 if species.gbif_taxon_key is not None:
                     result = match_col_key(species.gbif_taxon_key)
