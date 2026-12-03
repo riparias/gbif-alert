@@ -820,6 +820,13 @@ if not _settings_module.startswith("djangoproject.local_settings"):
     except ImportError:
         pass
 
+# Management commands started from the admin run on their own "admin" queue,
+# served by a separate worker, so a long command never delays the users'
+# "mark all as seen" jobs on "default". Derived here, after the local_settings
+# import, because a local_settings.py that replaces RQ_QUEUES wholesale usually
+# defines only "default".
+RQ_QUEUES.setdefault("admin", RQ_QUEUES["default"])
+
 # ---------------------------------------------------------------------------
 # HTTPS hardening.
 #

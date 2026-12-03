@@ -571,3 +571,8 @@ expresses the ownership.
 **What:** each alert can get an opt-in, rotatable capability URL serving its observations over WFS/CSV/GeoJSON with a `viewed` column; gunicorn moves to gthread workers so long streamed exports are not killed mid-file.
 **Why:** GIS tools cannot log in, and a sync worker past its timeout truncated large exports while still answering HTTP 200.
 **Rejected:** API-token auth on the WFS (QGIS cannot send it easily); a raised gunicorn timeout (only moves the limit).
+
+## 2026-12-03 - Run a few management commands from the admin via RQ
+**What:** superusers can start update_col_taxon_keys, populate_vernacular_names and populate_species_images from admin/commands/; they run on a new "admin" RQ queue (own rqworker-admin service) and their output is kept in job meta for 30 days.
+**Why:** operators without SSH access to production need to repair COL keys and fill species metadata themselves.
+**Rejected:** reusing the "default" queue (a long command would block "mark all as seen"); a CommandRun model (RQ registries suffice); exposing import_observations or --overwrite (site downtime / destroys curated names).

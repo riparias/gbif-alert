@@ -31,6 +31,10 @@ from .models import (
 )
 
 admin.site.site_header = f'{settings.GBIF_ALERT["SITE_NAME"]} administration'
+# Adds the "Management commands" link (views/admin_commands.py). Set here, not by
+# overriding admin/index.html: django.contrib.admin precedes dashboard in
+# INSTALLED_APPS, so its own index template would win.
+admin.site.index_template = "dashboard/admin_index.html"
 
 
 @admin.register(User)

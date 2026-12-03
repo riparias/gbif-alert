@@ -1,3 +1,9 @@
+# Unreleased
+
+- Superusers can run `update_col_taxon_keys`, `populate_vernacular_names` and
+  `populate_species_images` from the admin, with live output, without shell
+  access. Docker deployments need the new `rqworker-admin` service.
+
 # 2.14.0 (2026-12-02)
 
 - The search box of the species, dataset and area filters now forgives typos
