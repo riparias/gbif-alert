@@ -228,7 +228,7 @@ stack and puts every service single-homed on the external `dokploy-network`.
   (`DJANGO_ALLOWED_HOSTS` must include the domain *and* `localhost`).
 - **Database**: use a managed/external Postgres via `DATABASE_URL` (do not enable
   the bundled-db profile on Dokploy). Because `docker-compose.dokploy.yml` puts
-  *all* services - including `migrate` and `rqworker`, which Dokploy does **not**
+  *all* services - including `migrate` and the `rqworker`s, which Dokploy does **not**
   auto-attach (only the domain'd web service is) - on `dokploy-network`, they can
   reach a Dokploy-managed Postgres (a sibling container on that network) by name.
   A Postgres reachable by host:port works too.
@@ -352,7 +352,7 @@ docker compose exec db sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > 
 Schedule via host cron (or external orchestration), and test the restore at least once - a backup that was never restored is a wish. To restore into a fresh, empty database (stop the app first so nothing writes during the restore):
 
 ```
-docker compose stop gbif-alert rqworker scheduler
+docker compose stop gbif-alert rqworker rqworker-admin scheduler
 docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < backup-YYYY-MM-DD.dump
 docker compose up -d
 ```
@@ -405,6 +405,12 @@ but GBIF only returns the observations filed under that exact name: the success
 email lists such keys with the accepted key to use instead. Keys hard-coded in a custom `PREDICATE_BUILDER` are not
 checked.
 
+Superusers can also run `update_col_taxon_keys`, `populate_vernacular_names` and
+`populate_species_images` from the admin ("Management commands" on the admin
+home page), without shell access. They run in the background on the
+`rqworker-admin` service; the page shows each run's output as it goes, and keeps
+it for 30 days.
+
 ## Run GBIF Alert manually
 
 You don't like Docker and prefer full control? Great.
@@ -438,7 +444,7 @@ You'll need to install Python, PostgreSQL, PostGIS, Valkey (or Redis), GDAL and 
   The first command clears a maintenance flag left behind by an import that was killed halfway; run it at every start, before gunicorn. `--limit-request-line` raises gunicorn's 4094-byte default: the filter URLs of an alert selecting many species get long. If Nginx sits in front, raise its `large_client_header_buffers` accordingly.
   - Place an Nginx reverse proxy in front for TLS. It must send `X-Forwarded-Proto` (see *HTTPS is required* above), or every request is redirected to itself. On a manual deploy only, you may instead turn the hardening off with the `SECURE_*` variables in `.env.example`.
   - Static files can be served either by Nginx directly (point it at `STATIC_ROOT`) for slightly better performance, or by Gunicorn itself: WhiteNoise is registered in the app and will serve the contents of `STATIC_ROOT`. If you let WhiteNoise handle static files, the Nginx config can be simplified to a pure reverse proxy (no `location /static/ { ... }` block needed). Either approach works.
-- RQ worker: `$ uv run python manage.py rqworker default`.
+- RQ workers: `$ uv run python manage.py rqworker default` and, for the admin's management commands, `$ uv run python manage.py rqworker admin`.
 - Cron: schedule `python manage.py import_observations` and `python manage.py send_alert_notifications_email` periodically, e.g. at 02:00 and 14:00 (the import puts the site in maintenance mode while it loads data, and the notification run must start after the import has finished - see *Periodic tasks* above). The import refuses to start while another one is running, so overlapping runs are safe.
 - Process supervision (systemd, supervisord, etc.) and env-var loading mechanism are deployment-specific; settings can be provided via a project-root `.env` file or any other mechanism that populates the process environment.
 

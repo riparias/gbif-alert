@@ -20,6 +20,7 @@ from django.urls import path, include, re_path, reverse_lazy
 from markdownx.views import ImageUploadView, MarkdownifyView  # type: ignore
 
 from dashboard.api_v2 import api_v2, api_v2_spa
+from dashboard.views.admin_commands import admin_commands
 from dashboard.views.healthz import healthz
 from dashboard.views.pages import site_icon, spa_shell
 
@@ -59,6 +60,13 @@ urlpatterns = [
             template_name="dashboard/password_reset_complete.html"
         ),
         name="password_reset_complete",
+    ),
+    # Before admin.site.urls, whose catch-all would otherwise claim the path.
+    # admin_view() handles the staff login; the view itself requires superuser.
+    path(
+        "admin/commands/",
+        admin.site.admin_view(admin_commands),
+        name="admin-commands",
     ),
     path("admin/", admin.site.urls),
     # markdownx exists here only for the admin's PageFragment editor, and ships

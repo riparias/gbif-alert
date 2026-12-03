@@ -259,7 +259,7 @@ Redis/Valkey is a hard local-dev dependency. It's used for two things:
 
 Install a Redis or Valkey instance on your development machine and make sure it's listening on the default `localhost:6379`. On macOS the easiest path is `brew install valkey && brew services start valkey`. The Django settings default to `redis://localhost:6379/0` for both the cache and the RQ broker, so no env vars are needed for the standard setup; override `RQ_REDIS_URL` (and optionally `CACHE_URL`) in your `.env` if you run it elsewhere or want to isolate the cache on a different Redis DB.
 
-Then run a worker for the default queue with `$ python manage.py rqworker default`.
+Then run a worker for the default queue with `$ python manage.py rqworker default`, and another for the admin's management commands with `$ python manage.py rqworker admin`. On macOS, prefix the admin worker with `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES`: its jobs make HTTP calls in a forked process, which macOS otherwise kills ("Work-horse terminated unexpectedly"). Linux, and so the Docker images, are not affected.
 
 If you skip this step:
 

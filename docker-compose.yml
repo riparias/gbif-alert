@@ -154,6 +154,21 @@ services:
     restart: unless-stopped
     init: true
 
+  # Runs the management commands started from the admin (admin/commands/).
+  # Its own worker, so a long command never holds up the default queue.
+  rqworker-admin:
+    image: ghcr.io/riparias/gbif-alert:${GBIF_ALERT_TAG:?set GBIF_ALERT_TAG, e.g. devel or 2.11.0}
+    pull_policy: always
+    command: python manage.py rqworker admin
+    environment: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_started
+    restart: unless-stopped
+    init: true
+
   scheduler:
     image: mcuadros/ofelia:0.3
     command: daemon --docker -f label=com.docker.compose.project=${COMPOSE_PROJECT_NAME:-gbif-alert}
