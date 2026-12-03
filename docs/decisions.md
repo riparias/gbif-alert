@@ -571,3 +571,8 @@ expresses the ownership.
 **What:** each alert can get an opt-in, rotatable capability URL serving its observations over WFS/CSV/GeoJSON with a `viewed` column; gunicorn moves to gthread workers so long streamed exports are not killed mid-file.
 **Why:** GIS tools cannot log in, and a sync worker past its timeout truncated large exports while still answering HTTP 200.
 **Rejected:** API-token auth on the WFS (QGIS cannot send it easily); a raised gunicorn timeout (only moves the limit).
+
+## 2026-12-03 - Readable import-refusal email, hint shared with update_col_taxon_keys
+**What:** preflight refusals raise `ImportRefused`, emailed as a bulleted species list without traceback; the retired-key hint calls the command's own `replacement_for_retired_key`.
+**Why:** the operator has keys to fix, not a bug to chase, and the old hint said "no replacement found" for keys the command could repair (ChecklistBank fallback, GBIF errors).
+**Rejected:** moving the resolver to `gbif_taxonomy` (breaks the command tests' patch targets); dropping the traceback for every `CommandError` (some wrap real failures).

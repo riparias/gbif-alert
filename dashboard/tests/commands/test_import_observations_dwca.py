@@ -26,6 +26,7 @@ from maintenance_mode.core import (  # type: ignore
     set_maintenance_mode,
 )
 
+from dashboard.gbif_taxonomy import ColMatchResult
 from dashboard.models import (
     DataImport,
     Observation,
@@ -544,6 +545,7 @@ def test_archive_without_multimedia_extension(test_data, tmp_path) -> None:
 # ---------------------------------------------------------------------------
 
 _MOD = "dashboard.management.commands.import_observations"
+_CMD = "dashboard.management.commands.update_col_taxon_keys"
 
 
 def _status_by_key(statuses: dict[str, str | None]):
@@ -559,52 +561,106 @@ def test_retired_col_key_aborts_before_the_download(
 
     Why: GBIF accepts a retired key and returns nothing for it, so going on
     would replace the species' observations (and delete their comments) with
-    an empty set while reporting success. The error names the species, its dead
-    key and the key GBIF now gives for its legacy key; the admins are emailed
-    and the previous data stays in place.
+    an empty set while reporting success. The error lists the species, its dead
+    key and the replacement update_col_taxon_keys would write; the admins are
+    emailed and the previous data stays in place. The email carries the list
+    but no traceback: the operator has keys to fix, not a bug to chase.
     """
     observations_before = Observation.objects.count()
     with (
         mock.patch(
             f"{_MOD}.col_key_status", side_effect=_status_by_key({"3VPFV": None})
         ),
-        mock.patch(f"{_MOD}.match_col_key") as match,
+        mock.patch(
+            f"{_CMD}.match_col_key",
+            return_value=ColMatchResult(
+                col_key="NEWKEY", matched=True, detail="EXACT/ACCEPTED"
+            ),
+        ),
         mock.patch(f"{_MOD}.download_gbif_occurrences") as download,
     ):
-        match.return_value.col_key = "NEWKEY"
         with pytest.raises(CommandError) as exc:
             call_command("import_observations")
 
     message = str(exc.value)
-    assert "Lixus bardanae (3VPFV; GBIF now gives NEWKEY)" in message
+    assert "\n- Lixus bardanae: 3VPFV -> NEWKEY\n" in message
     assert "Polydrusus planifrons" not in message
     download.assert_not_called()
     assert Observation.objects.count() == observations_before
     assert len(mailoutbox) == 1
     assert "(preflight check)" in mailoutbox[0].subject
+    assert "- Lixus bardanae: 3VPFV -> NEWKEY" in mailoutbox[0].body
+    assert "Traceback" not in mailoutbox[0].body
 
 
-def test_retired_col_key_without_legacy_key_gets_no_suggestion(
+def test_retired_col_key_without_legacy_key_uses_checklistbank(
     test_data, gbif_download_config
 ) -> None:
-    """A retired key on a COL-only species is reported without a replacement.
+    """A COL-only species gets the hint update_col_taxon_keys would act on.
 
-    Species described after the backbone froze have no legacy key to translate,
-    so the message must say so instead of failing or suggesting nothing at all.
+    Species described after the backbone froze have no legacy key to match.
+    The command then falls back to ChecklistBank's successor, so the preflight
+    asks the same question: saying "no replacement found" for a key the command
+    repairs would send the operator to the admin for nothing.
     """
     Species.objects.create(name="Novum taxon", gbif_col_taxon_key="DEAD1")
+    Species.objects.create(name="Novum alterum", gbif_col_taxon_key="DEAD2")
+    results = {
+        "DEAD1": ColMatchResult(
+            col_key="NEW1", matched=True, detail="ChecklistBank successor/ACCEPTED"
+        ),
+        "DEAD2": ColMatchResult(
+            col_key=None, matched=False, detail="no successor at ChecklistBank"
+        ),
+    }
     with (
         mock.patch(
-            f"{_MOD}.col_key_status", side_effect=_status_by_key({"DEAD1": None})
+            f"{_MOD}.col_key_status",
+            side_effect=_status_by_key({"DEAD1": None, "DEAD2": None}),
         ),
-        mock.patch(f"{_MOD}.match_col_key") as match,
+        mock.patch(f"{_CMD}.successor_of_retired_key", side_effect=results.get),
+        mock.patch(f"{_CMD}.match_col_key") as match,
         mock.patch(f"{_MOD}.download_gbif_occurrences"),
     ):
         with pytest.raises(CommandError) as exc:
             call_command("import_observations")
 
-    assert "Novum taxon (DEAD1; no replacement found" in str(exc.value)
+    message = str(exc.value)
+    assert "- Novum taxon: DEAD1 -> NEW1\n" in message
+    assert (
+        "- Novum alterum: DEAD2 -> no replacement found (no successor at "
+        "ChecklistBank)" in message
+    )
     match.assert_not_called()
+
+
+def test_retired_col_key_lookup_error_is_not_no_replacement(
+    test_data, gbif_download_config
+) -> None:
+    """A failed replacement lookup is reported as a failure.
+
+    Why: "no replacement found" tells the operator to edit the key by hand,
+    while a GBIF hiccup only means update_col_taxon_keys should be run again.
+    The import is still refused: the key is retired either way.
+    """
+    with (
+        mock.patch(
+            f"{_MOD}.col_key_status", side_effect=_status_by_key({"3VPFV": None})
+        ),
+        mock.patch(
+            f"{_CMD}.match_col_key",
+            side_effect=requests.ConnectionError("GBIF is down"),
+        ),
+        mock.patch(f"{_MOD}.download_gbif_occurrences"),
+    ):
+        with pytest.raises(CommandError) as exc:
+            call_command("import_observations")
+
+    message = str(exc.value)
+    assert (
+        "- Lixus bardanae: 3VPFV -> replacement lookup failed (GBIF is down)" in message
+    )
+    assert "no replacement found" not in message
 
 
 @override_settings(ADMINS=[("Admin", "admin@example.com")])

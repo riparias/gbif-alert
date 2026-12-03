@@ -24,12 +24,15 @@ from django.utils import timezone
 from dwca.darwincore.utils import qualname as qn  # type: ignore
 from dwca.read import DwCAReader  # type: ignore
 from gbif_blocking_occurrences_download import download_occurrences as download_gbif_occurrences  # type: ignore
-from dashboard.gbif_taxonomy import accepted_col_key, col_key_status, match_col_key
+from dashboard.gbif_taxonomy import accepted_col_key, col_key_status
 from dashboard.maintenance import (
     disable_maintenance_for_import,
     enable_maintenance_for_import,
 )
 from dashboard.management.commands.helpers import fill_missing_dataset_names
+from dashboard.management.commands.update_col_taxon_keys import (
+    replacement_for_retired_key,
+)
 
 from dashboard.models import (
     BasisOfRecord,
@@ -425,6 +428,14 @@ def skip_reasons(raw: RawObservationRow) -> list[SkipReason]:
     return reasons
 
 
+class ImportRefused(CommandError):
+    """A preflight check refused the import; the message says what to fix.
+
+    The admin email shows only the message: a traceback adds nothing to an
+    operator task such as updating taxon keys.
+    """
+
+
 class SkippedObservationException(Exception):
     def __init__(self, reasons: list[SkipReason]):
         super().__init__(", ".join(reasons))
@@ -551,18 +562,26 @@ def _set_initial_data_import(
     observation.initial_data_import_id = replaced.initial_data_import_id
 
 
-def _suggested_col_key(species: Species) -> str | None:
-    """Return the current COL XR key GBIF gives for a species' legacy key.
+def _retired_key_line(species: Species) -> str:
+    """Describe a retired COL XR key and what update_col_taxon_keys would do.
 
-    Best effort, to save the operator a search when a COL key was retired: no
-    legacy key, no clean match or a GBIF error all mean "no suggestion".
+    Best effort, to tell the operator up front which species the command will
+    repair and which need a manual edit. A lookup error is reported as such,
+    not as "no replacement": the command may well succeed on a later run.
     """
-    if species.gbif_taxon_key is None:
-        return None
+    retired_key = species.gbif_col_taxon_key
+    assert retired_key  # Only species found with a retired key get here
+    line = f"{species.name}: {retired_key} -> "
     try:
-        return match_col_key(species.gbif_taxon_key).col_key
-    except (requests.RequestException, ValueError):
-        return None
+        result = replacement_for_retired_key(species, retired_key)
+    except (requests.RequestException, ValueError) as exc:
+        return line + f"replacement lookup failed ({exc})"
+    if result.matched:
+        return line + str(result.col_key)
+    return line + (
+        f"no replacement found ({result.detail}), search the name on gbif.org "
+        "and update the key in the admin"
+    )
 
 
 def check_col_keys_are_alive(stdout=None) -> list[str]:
@@ -599,21 +618,14 @@ def check_col_keys_are_alive(stdout=None) -> list[str]:
             _log_with_time(stdout, f"Warning: COL XR key not accepted: {line}")
 
     if retired:
-        details = []
-        for species in retired:
-            suggestion = _suggested_col_key(species)
-            hint = (
-                f"GBIF now gives {suggestion}"
-                if suggestion
-                else "no replacement found, search the name on gbif.org"
-            )
-            details.append(f"{species.name} ({species.gbif_col_taxon_key}; {hint})")
-        raise CommandError(
+        lines = "\n".join(f"- {_retired_key_line(species)}" for species in retired)
+        raise ImportRefused(
             "Cannot import: these COL XR keys no longer exist at GBIF, they were "
-            f"retired by Catalogue of Life: {', '.join(details)}. Importing "
-            "would delete the observations of these taxa. Run `manage.py "
-            "update_col_taxon_keys` (preview with --dry-run), or "
-            "update the keys in the admin, then import again."
+            "retired by Catalogue of Life. Importing would delete the "
+            f"observations of these taxa.\n\n{lines}\n\nRun `manage.py "
+            "update_col_taxon_keys` (preview with --dry-run) to apply the "
+            "replacements above, update the other keys in the admin, then "
+            "import again."
         )
     return not_accepted
 
@@ -643,15 +655,18 @@ def send_error_import_email(exception: BaseException, step: str):
     # Every step before the database import leaves the database untouched, and
     # the database import itself rolls back on failure: in all cases the
     # previous observations stay online, they are just no longer refreshed.
-    body = (
-        f"An error occurred during the observation data import, at step: {step}.\n\n"
-        "The previous observations stay online, but the data will not be "
-        "refreshed until an import succeeds. Exception traceback:\n\n"
-        + "".join(
+    if isinstance(exception, ImportRefused):
+        details = str(exception)
+    else:
+        details = "Exception traceback:\n\n" + "".join(
             traceback.format_exception(
                 type(exception), exception, exception.__traceback__
             )
         )
+    body = (
+        f"An error occurred during the observation data import, at step: {step}.\n\n"
+        "The previous observations stay online, but the data will not be "
+        f"refreshed until an import succeeds.\n\n{details}"
     )
     # fail_silently=False so a delivery problem is surfaced (the caller logs it
     # and still re-raises the original import error) rather than swallowed.
@@ -1256,10 +1271,12 @@ class Command(BaseCommand):
             ).order_by("name")
         )
         if missing:
-            names = ", ".join(f"{s.name} ({s.gbif_taxon_key})" for s in missing)
-            raise CommandError(
-                "Cannot import: these species have no gbif_col_taxon_key: "
-                f"{names}. Run `manage.py update_col_taxon_keys` (and curate "
+            names = "\n".join(
+                f"- {s.name} (legacy key: {s.gbif_taxon_key})" for s in missing
+            )
+            raise ImportRefused(
+                "Cannot import: these species have no gbif_col_taxon_key:\n\n"
+                f"{names}\n\nRun `manage.py update_col_taxon_keys` (and curate "
                 "any unresolved species in the admin) before importing."
             )
 

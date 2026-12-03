@@ -1,3 +1,10 @@
+# Unreleased
+
+- When `import_observations` refuses to run because of retired or missing COL
+  XR keys, the admin email is now a readable list of species (without a
+  traceback) showing which keys `update_col_taxon_keys` will repair and which
+  need a manual edit.
+
 # 2.14.0 (2026-12-02)
 
 - The search box of the species, dataset and area filters now forgives typos
