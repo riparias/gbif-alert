@@ -32044,5 +32044,3857 @@
   {
     "key": "unknown",
     "verified": false
+  },
+  {
+    "key": "ValidatedByInfoSpecies",
+    "verified": true
+  },
+  {
+    "key": "Confirmed",
+    "verified": true
+  },
+  {
+    "key": "Verificado",
+    "verified": true
+  },
+  {
+    "key": "verified by observer",
+    "verified": true
+  },
+  {
+    "key": "validated by ORCID: 000-0001-9166-7617",
+    "verified": true
+  },
+  {
+    "key": "Verificado por taxónomo especialista",
+    "verified": true
+  },
+  {
+    "key": "Verificado por especialista taxónomo.",
+    "verified": true
+  },
+  {
+    "key": "Verificado por curador",
+    "verified": true
+  },
+  {
+    "key": "verified by community",
+    "verified": true
+  },
+  {
+    "key": "verificado",
+    "verified": true
+  },
+  {
+    "key": "Verificado por taxonómo especialista",
+    "verified": true
+  },
+  {
+    "key": "Verificado por especialista hasta la categoría taxonómica alcanzada solo con base en imagen",
+    "verified": true
+  },
+  {
+    "key": "Verificado por experto",
+    "verified": true
+  },
+  {
+    "key": "Verificado por especialista taxónomo y por análisis molecular.",
+    "verified": true
+  },
+  {
+    "key": "Verified by specialist",
+    "verified": true
+  },
+  {
+    "key": "Verificado por taxónomo especialista y mediante consenso molecular",
+    "verified": true
+  },
+  {
+    "key": "Verificado por un especialista",
+    "verified": true
+  },
+  {
+    "key": "Verificado por consenso molecular",
+    "verified": true
+  },
+  {
+    "key": "Verified by specialized taxonomist",
+    "verified": true
+  },
+  {
+    "key": "Verificado por proveedor de los datos",
+    "verified": true
+  },
+  {
+    "key": "Verificado solo mediante análisis molecular.",
+    "verified": true
+  },
+  {
+    "key": "verified by specialist by molecular phylogenetic and morphological features",
+    "verified": true
+  },
+  {
+    "key": "Verificado por personal de consultora ambiental",
+    "verified": true
+  },
+  {
+    "key": "VErified",
+    "verified": true
+  },
+  {
+    "key": "Verificado por el curador",
+    "verified": true
+  },
+  {
+    "key": "True",
+    "verified": false
+  },
+  {
+    "key": "none",
+    "verified": false
+  },
+  {
+    "key": "sightingVerified",
+    "verified": false
+  },
+  {
+    "key": "Valid--known",
+    "verified": false
+  },
+  {
+    "key": "The name of the record determined by comparison with other named plants",
+    "verified": false
+  },
+  {
+    "key": "https://orcid.org/0009-0008-4495-4814",
+    "verified": false
+  },
+  {
+    "key": "0000-0003-3997-6783|0000-0002-2460-6301|0000-0001-9535-2823|0000-0002-2082-0415",
+    "verified": false
+  },
+  {
+    "key": "Nombre del registro verificado por un taxónomo especialista",
+    "verified": false
+  },
+  {
+    "key": "Nombre del registro requiere verificación de una autoridad taxonómica",
+    "verified": false
+  },
+  {
+    "key": "Collected",
+    "verified": false
+  },
+  {
+    "key": "已鑑定",
+    "verified": false
+  },
+  {
+    "key": "uncertain",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación taxonómica",
+    "verified": false
+  },
+  {
+    "key": "0000-0001-9166-7617",
+    "verified": false
+  },
+  {
+    "key": "expert",
+    "verified": false
+  },
+  {
+    "key": "Not validated",
+    "verified": false
+  },
+  {
+    "key": "The name of the record has not been checked by any authority",
+    "verified": false
+  },
+  {
+    "key": "Not Identified",
+    "verified": false
+  },
+  {
+    "key": "0000-0003-3997-6783;0000-0002-2460-6301;0000-0001-9535-2823;0000-0002-2082-0415",
+    "verified": false
+  },
+  {
+    "key": "to be confirmed",
+    "verified": false
+  },
+  {
+    "key": "Revised",
+    "verified": false
+  },
+  {
+    "key": "Location",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación taxonómica de especialista",
+    "verified": false
+  },
+  {
+    "key": "https://resolver.globalnames.org/data_sources/1",
+    "verified": false
+  },
+  {
+    "key": "EXACT",
+    "verified": false
+  },
+  {
+    "key": "Identificado por el proveedor de los datos",
+    "verified": false
+  },
+  {
+    "key": "99",
+    "verified": false
+  },
+  {
+    "key": "?",
+    "verified": false
+  },
+  {
+    "key": "aff.",
+    "verified": false
+  },
+  {
+    "key": "No verificado",
+    "verified": false
+  },
+  {
+    "key": "Identificación realizada por especialista",
+    "verified": false
+  },
+  {
+    "key": "Nombre del registro verificado por una autoridad taxonómica",
+    "verified": false
+  },
+  {
+    "key": "not applicable",
+    "verified": false
+  },
+  {
+    "key": "Error--taxonomy",
+    "verified": false
+  },
+  {
+    "key": "débutant",
+    "verified": false
+  },
+  {
+    "key": "Seen",
+    "verified": false
+  },
+  {
+    "key": "Cypriniformes",
+    "verified": false
+  },
+  {
+    "key": "80",
+    "verified": false
+  },
+  {
+    "key": "Identity",
+    "verified": false
+  },
+  {
+    "key": "afrique centrale",
+    "verified": false
+  },
+  {
+    "key": "cf.",
+    "verified": false
+  },
+  {
+    "key": "El registro no ha sido verificado por ninguna autoridad",
+    "verified": false
+  },
+  {
+    "key": "https://resolver.globalnames.org/data_sources/11",
+    "verified": false
+  },
+  {
+    "key": "NA",
+    "verified": false
+  },
+  {
+    "key": "endémique",
+    "verified": false
+  },
+  {
+    "key": "Perciformes",
+    "verified": false
+  },
+  {
+    "key": "intermédiaire",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación",
+    "verified": false
+  },
+  {
+    "key": "Determined",
+    "verified": false
+  },
+  {
+    "key": "Confirm.",
+    "verified": false
+  },
+  {
+    "key": "HIGHERRANK",
+    "verified": false
+  },
+  {
+    "key": "2 - El nombre del registro fue determinado por un taxónomo usando material de una colección",
+    "verified": false
+  },
+  {
+    "key": "nonverified",
+    "verified": false
+  },
+  {
+    "key": "1 - El nombre del registro se determino por medio de comparación contra otro ejemplar",
+    "verified": false
+  },
+  {
+    "key": "0 - El nombre del registro no ha sido revisado por ninguna autoridad (del vocabulario HISPID/ABCD)",
+    "verified": false
+  },
+  {
+    "key": "Identificación provisional",
+    "verified": false
+  },
+  {
+    "key": "Identificado por especialista taxónomo",
+    "verified": false
+  },
+  {
+    "key": "El nombre del registro no ha sido revisado por ninguna autoridad (del vocabulario HISPID/ABCD) (0)",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación de taxónomo",
+    "verified": false
+  },
+  {
+    "key": "sightingNotVerified",
+    "verified": false
+  },
+  {
+    "key": "FUZZY",
+    "verified": false
+  },
+  {
+    "key": "95",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación de un taxónomo",
+    "verified": false
+  },
+  {
+    "key": "1.0%",
+    "verified": false
+  },
+  {
+    "key": "EDITED",
+    "verified": false
+  },
+  {
+    "key": "Siluriformes",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación de especialista.",
+    "verified": false
+  },
+  {
+    "key": "Endémiqueique",
+    "verified": false
+  },
+  {
+    "key": "No verificable",
+    "verified": false
+  },
+  {
+    "key": "0.9883899756859857%",
+    "verified": false
+  },
+  {
+    "key": "Error--typo",
+    "verified": false
+  },
+  {
+    "key": "Endémique",
+    "verified": false
+  },
+  {
+    "key": "Verification required",
+    "verified": false
+  },
+  {
+    "key": "0.737950553567094%",
+    "verified": false
+  },
+  {
+    "key": "ID unconfirmed",
+    "verified": false
+  },
+  {
+    "key": "initial | confirmed",
+    "verified": false
+  },
+  {
+    "key": "Fragm.Flor.Geobot",
+    "verified": false
+  },
+  {
+    "key": "Characiformes",
+    "verified": false
+  },
+  {
+    "key": "96",
+    "verified": false
+  },
+  {
+    "key": "0.753009447474833%",
+    "verified": false
+  },
+  {
+    "key": "Nombre del registro verificado por curador de colección y validado por taxónomo especialista",
+    "verified": false
+  },
+  {
+    "key": "0.897602695129229%",
+    "verified": false
+  },
+  {
+    "key": "0.999999992257881%",
+    "verified": false
+  },
+  {
+    "key": "0.9956594244237319%",
+    "verified": false
+  },
+  {
+    "key": "0.999998973856473%",
+    "verified": false
+  },
+  {
+    "key": "0.9998039088101921%",
+    "verified": false
+  },
+  {
+    "key": "2 - El nombre del registro fue determinado por un taxónomo usando material de una colección (del vocabulario HISPID/ABCD)",
+    "verified": false
+  },
+  {
+    "key": "0.9151921576779429%",
+    "verified": false
+  },
+  {
+    "key": "0.926401982185466%",
+    "verified": false
+  },
+  {
+    "key": "0.8905299063817917%",
+    "verified": false
+  },
+  {
+    "key": "0.9999979987286909%",
+    "verified": false
+  },
+  {
+    "key": "1 - El nombre del registro se determinó por medio de comparación contra otro ejemplar (del vocabulario HISPID/ABCD)",
+    "verified": false
+  },
+  {
+    "key": "0.9999992906764871%",
+    "verified": false
+  },
+  {
+    "key": "0.946101099423998%",
+    "verified": false
+  },
+  {
+    "key": "0.9999990809557846%",
+    "verified": false
+  },
+  {
+    "key": "Monika Orler/29.09.2022",
+    "verified": false
+  },
+  {
+    "key": "0.7661006370749387%",
+    "verified": false
+  },
+  {
+    "key": "0.999999997197188%",
+    "verified": false
+  },
+  {
+    "key": "0.908354437782866%",
+    "verified": false
+  },
+  {
+    "key": "0.9377684918758832%",
+    "verified": false
+  },
+  {
+    "key": "0.9391515524329151%",
+    "verified": false
+  },
+  {
+    "key": "0.9999947156819341%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999858%",
+    "verified": false
+  },
+  {
+    "key": "0.9517798639356437%",
+    "verified": false
+  },
+  {
+    "key": "0.742950769942014%",
+    "verified": false
+  },
+  {
+    "key": "0.8842635868266004%",
+    "verified": false
+  },
+  {
+    "key": "0.999999245497429%",
+    "verified": false
+  },
+  {
+    "key": "Scorpaeniformes",
+    "verified": false
+  },
+  {
+    "key": "0.9946645007552822%",
+    "verified": false
+  },
+  {
+    "key": "0.8517767703071449%",
+    "verified": false
+  },
+  {
+    "key": "0.954438119492753%",
+    "verified": false
+  },
+  {
+    "key": "0.9869810762417741%",
+    "verified": false
+  },
+  {
+    "key": "0.991117786272108%",
+    "verified": false
+  },
+  {
+    "key": "0.8792060858631509%",
+    "verified": false
+  },
+  {
+    "key": "0.8732773975037785%",
+    "verified": false
+  },
+  {
+    "key": "0.890782793099612%",
+    "verified": false
+  },
+  {
+    "key": "0.9535141830556725%",
+    "verified": false
+  },
+  {
+    "key": "No verificable.",
+    "verified": false
+  },
+  {
+    "key": "0.848455765555598%",
+    "verified": false
+  },
+  {
+    "key": "0.8587586379099845%",
+    "verified": false
+  },
+  {
+    "key": "0.731069741270317%",
+    "verified": false
+  },
+  {
+    "key": "0.8377973826474449%",
+    "verified": false
+  },
+  {
+    "key": "Cyprinodontiformes",
+    "verified": false
+  },
+  {
+    "key": "0.9995754762305731%",
+    "verified": false
+  },
+  {
+    "key": "0.9999996288992583%",
+    "verified": false
+  },
+  {
+    "key": "0.7011881765248537%",
+    "verified": false
+  },
+  {
+    "key": "0.8873972346514079%",
+    "verified": false
+  },
+  {
+    "key": "0.9880490213504702%",
+    "verified": false
+  },
+  {
+    "key": "0.9979553480444846%",
+    "verified": false
+  },
+  {
+    "key": "0.9999994401779109%",
+    "verified": false
+  },
+  {
+    "key": "0.970641681793147%",
+    "verified": false
+  },
+  {
+    "key": "0.9999479542847629%",
+    "verified": false
+  },
+  {
+    "key": "0.8740690294230642%",
+    "verified": false
+  },
+  {
+    "key": "0.9965693585618158%",
+    "verified": false
+  },
+  {
+    "key": "0.9999739803061841%",
+    "verified": false
+  },
+  {
+    "key": "Valid--likely",
+    "verified": false
+  },
+  {
+    "key": "0.706991369862133%",
+    "verified": false
+  },
+  {
+    "key": "0.922384738932272%",
+    "verified": false
+  },
+  {
+    "key": "0.9763072271357036%",
+    "verified": false
+  },
+  {
+    "key": "0.999985715430839%",
+    "verified": false
+  },
+  {
+    "key": "Unverified",
+    "verified": false
+  },
+  {
+    "key": "0.7036043246408361%",
+    "verified": false
+  },
+  {
+    "key": "0.97556972661478%",
+    "verified": false
+  },
+  {
+    "key": "0.9999095062170871%",
+    "verified": false
+  },
+  {
+    "key": "0.9999964223574691%",
+    "verified": false
+  },
+  {
+    "key": "89",
+    "verified": false
+  },
+  {
+    "key": "Error--certain",
+    "verified": false
+  },
+  {
+    "key": "Monika Orler/23.09.2022",
+    "verified": false
+  },
+  {
+    "key": "0.9305380068864391%",
+    "verified": false
+  },
+  {
+    "key": "0.95517886503023%",
+    "verified": false
+  },
+  {
+    "key": "0.9999505181466394%",
+    "verified": false
+  },
+  {
+    "key": "0.9999984724504078%",
+    "verified": false
+  },
+  {
+    "key": "0.721447378671305%",
+    "verified": false
+  },
+  {
+    "key": "0.7486592388858199%",
+    "verified": false
+  },
+  {
+    "key": "0.8729461694809091%",
+    "verified": false
+  },
+  {
+    "key": "0.915280466551425%",
+    "verified": false
+  },
+  {
+    "key": "0.975902000398713%",
+    "verified": false
+  },
+  {
+    "key": "0.983941348837752%",
+    "verified": false
+  },
+  {
+    "key": "0.992427808349005%",
+    "verified": false
+  },
+  {
+    "key": "0.996324853274371%",
+    "verified": false
+  },
+  {
+    "key": "0.9971210866566741%",
+    "verified": false
+  },
+  {
+    "key": "0.9996571608160196%",
+    "verified": false
+  },
+  {
+    "key": "Monika Orler/28.09.2022",
+    "verified": false
+  },
+  {
+    "key": "0.8441941250340976%",
+    "verified": false
+  },
+  {
+    "key": "0.999907545456703%",
+    "verified": false
+  },
+  {
+    "key": "0.9999982641520129%",
+    "verified": false
+  },
+  {
+    "key": "0.999999390061342%",
+    "verified": false
+  },
+  {
+    "key": "0.99999999860975%",
+    "verified": false
+  },
+  {
+    "key": "0.848241243310298%",
+    "verified": false
+  },
+  {
+    "key": "0.9466295607729559%",
+    "verified": false
+  },
+  {
+    "key": "0.9785570165938671%",
+    "verified": false
+  },
+  {
+    "key": "0.981960658010659%",
+    "verified": false
+  },
+  {
+    "key": "0.9997081754148253%",
+    "verified": false
+  },
+  {
+    "key": "0.9999923248454315%",
+    "verified": false
+  },
+  {
+    "key": "El nombre del registro no ha sido revisado por ninguna autoridad (0)",
+    "verified": false
+  },
+  {
+    "key": "0.749033899773821%",
+    "verified": false
+  },
+  {
+    "key": "0.7543478135945829%",
+    "verified": false
+  },
+  {
+    "key": "0.756898242576857%",
+    "verified": false
+  },
+  {
+    "key": "0.8809006279906809%",
+    "verified": false
+  },
+  {
+    "key": "0.88430957920587%",
+    "verified": false
+  },
+  {
+    "key": "0.9810244196945191%",
+    "verified": false
+  },
+  {
+    "key": "0.9900409993872992%",
+    "verified": false
+  },
+  {
+    "key": "0.994704319281583%",
+    "verified": false
+  },
+  {
+    "key": "0.9999008606693209%",
+    "verified": false
+  },
+  {
+    "key": "0.709269612231574%",
+    "verified": false
+  },
+  {
+    "key": "0.736974032654396%",
+    "verified": false
+  },
+  {
+    "key": "0.8292726554696307%",
+    "verified": false
+  },
+  {
+    "key": "0.848217211544126%",
+    "verified": false
+  },
+  {
+    "key": "0.9101632949305809%",
+    "verified": false
+  },
+  {
+    "key": "0.9552203806948221%",
+    "verified": false
+  },
+  {
+    "key": "0.980788314671548%",
+    "verified": false
+  },
+  {
+    "key": "0.9952271456365308%",
+    "verified": false
+  },
+  {
+    "key": "0.996341959699004%",
+    "verified": false
+  },
+  {
+    "key": "0.999942796102917%",
+    "verified": false
+  },
+  {
+    "key": "0.9999996365206791%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999910659%",
+    "verified": false
+  },
+  {
+    "key": "0.7218443532679214%",
+    "verified": false
+  },
+  {
+    "key": "0.8730469081177379%",
+    "verified": false
+  },
+  {
+    "key": "0.901632963135617%",
+    "verified": false
+  },
+  {
+    "key": "0.919962340483432%",
+    "verified": false
+  },
+  {
+    "key": "0.9338440046162128%",
+    "verified": false
+  },
+  {
+    "key": "0.991950828131543%",
+    "verified": false
+  },
+  {
+    "key": "0.993822630980414%",
+    "verified": false
+  },
+  {
+    "key": "0.999952949111234%",
+    "verified": false
+  },
+  {
+    "key": "0.9999811614861148%",
+    "verified": false
+  },
+  {
+    "key": "0.9999991894361564%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999870845722%",
+    "verified": false
+  },
+  {
+    "key": "0.999999991852024%",
+    "verified": false
+  },
+  {
+    "key": "0.999999996540067%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999975915709%",
+    "verified": false
+  },
+  {
+    "key": "confirmada ID",
+    "verified": false
+  },
+  {
+    "key": "0.7443499689331271%",
+    "verified": false
+  },
+  {
+    "key": "0.75386550782069%",
+    "verified": false
+  },
+  {
+    "key": "0.772043642184911%",
+    "verified": false
+  },
+  {
+    "key": "0.781181425971082%",
+    "verified": false
+  },
+  {
+    "key": "0.8364576635692759%",
+    "verified": false
+  },
+  {
+    "key": "0.8903019025139519%",
+    "verified": false
+  },
+  {
+    "key": "0.9999987270735191%",
+    "verified": false
+  },
+  {
+    "key": "0.999999648264206%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999981986759%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999991509091%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999961915%",
+    "verified": false
+  },
+  {
+    "key": "Clupeiformes",
+    "verified": false
+  },
+  {
+    "key": "0.736895490763116%",
+    "verified": false
+  },
+  {
+    "key": "0.752220262356376%",
+    "verified": false
+  },
+  {
+    "key": "0.79356025496891%",
+    "verified": false
+  },
+  {
+    "key": "0.797963405283854%",
+    "verified": false
+  },
+  {
+    "key": "0.875975591481483%",
+    "verified": false
+  },
+  {
+    "key": "0.981156408127738%",
+    "verified": false
+  },
+  {
+    "key": "0.996625597420491%",
+    "verified": false
+  },
+  {
+    "key": "0.9998034289344159%",
+    "verified": false
+  },
+  {
+    "key": "0.9999593763615819%",
+    "verified": false
+  },
+  {
+    "key": "0.999980160620641%",
+    "verified": false
+  },
+  {
+    "key": "0.9999996345495601%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999999994%",
+    "verified": false
+  },
+  {
+    "key": "98",
+    "verified": false
+  },
+  {
+    "key": "0.778199262481135%",
+    "verified": false
+  },
+  {
+    "key": "0.7917627647137541%",
+    "verified": false
+  },
+  {
+    "key": "0.8357900384580809%",
+    "verified": false
+  },
+  {
+    "key": "0.9056431501036329%",
+    "verified": false
+  },
+  {
+    "key": "0.9111829697462573%",
+    "verified": false
+  },
+  {
+    "key": "0.916838942030857%",
+    "verified": false
+  },
+  {
+    "key": "0.9485834682731127%",
+    "verified": false
+  },
+  {
+    "key": "0.9846880899908375%",
+    "verified": false
+  },
+  {
+    "key": "0.995774843835869%",
+    "verified": false
+  },
+  {
+    "key": "0.9994421229587774%",
+    "verified": false
+  },
+  {
+    "key": "0.999871981343665%",
+    "verified": false
+  },
+  {
+    "key": "0.999895234779236%",
+    "verified": false
+  },
+  {
+    "key": "0.99999999937793%",
+    "verified": false
+  },
+  {
+    "key": "0.7194631292633571%",
+    "verified": false
+  },
+  {
+    "key": "0.739351970613701%",
+    "verified": false
+  },
+  {
+    "key": "0.7468851357060949%",
+    "verified": false
+  },
+  {
+    "key": "0.880342789319933%",
+    "verified": false
+  },
+  {
+    "key": "0.889621499135552%",
+    "verified": false
+  },
+  {
+    "key": "0.934893861029544%",
+    "verified": false
+  },
+  {
+    "key": "0.938597570767644%",
+    "verified": false
+  },
+  {
+    "key": "0.968109483393815%",
+    "verified": false
+  },
+  {
+    "key": "0.9907089426908431%",
+    "verified": false
+  },
+  {
+    "key": "0.994724627826702%",
+    "verified": false
+  },
+  {
+    "key": "0.997713609187475%",
+    "verified": false
+  },
+  {
+    "key": "0.9978126397233179%",
+    "verified": false
+  },
+  {
+    "key": "0.9981505849504492%",
+    "verified": false
+  },
+  {
+    "key": "0.999105543586192%",
+    "verified": false
+  },
+  {
+    "key": "0.9997395900097451%",
+    "verified": false
+  },
+  {
+    "key": "0.999805257435261%",
+    "verified": false
+  },
+  {
+    "key": "0.9999995161796121%",
+    "verified": false
+  },
+  {
+    "key": "0.9999998796268629%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999896505051%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999456869%",
+    "verified": false
+  },
+  {
+    "key": "0.7234799567831747%",
+    "verified": false
+  },
+  {
+    "key": "0.744540728325505%",
+    "verified": false
+  },
+  {
+    "key": "0.754968601301205%",
+    "verified": false
+  },
+  {
+    "key": "0.8059411212633221%",
+    "verified": false
+  },
+  {
+    "key": "0.811688938614717%",
+    "verified": false
+  },
+  {
+    "key": "0.862912585121362%",
+    "verified": false
+  },
+  {
+    "key": "0.902772502705204%",
+    "verified": false
+  },
+  {
+    "key": "0.90312779959247%",
+    "verified": false
+  },
+  {
+    "key": "0.908516432278817%",
+    "verified": false
+  },
+  {
+    "key": "0.9434467909818289%",
+    "verified": false
+  },
+  {
+    "key": "0.9465225216669424%",
+    "verified": false
+  },
+  {
+    "key": "0.9962738534159119%",
+    "verified": false
+  },
+  {
+    "key": "0.996705298009837%",
+    "verified": false
+  },
+  {
+    "key": "0.9999995572311903%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999874784%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999996491%",
+    "verified": false
+  },
+  {
+    "key": "Valid--confirmed",
+    "verified": false
+  },
+  {
+    "key": "0.7606237287615114%",
+    "verified": false
+  },
+  {
+    "key": "0.8565479512328009%",
+    "verified": false
+  },
+  {
+    "key": "0.9441166274622281%",
+    "verified": false
+  },
+  {
+    "key": "0.950137721391343%",
+    "verified": false
+  },
+  {
+    "key": "0.9707041497768466%",
+    "verified": false
+  },
+  {
+    "key": "0.9782037907095559%",
+    "verified": false
+  },
+  {
+    "key": "0.990008441715471%",
+    "verified": false
+  },
+  {
+    "key": "0.99524311560414%",
+    "verified": false
+  },
+  {
+    "key": "0.9954542702404879%",
+    "verified": false
+  },
+  {
+    "key": "0.9962536557000979%",
+    "verified": false
+  },
+  {
+    "key": "0.996839000228456%",
+    "verified": false
+  },
+  {
+    "key": "0.9975734542718595%",
+    "verified": false
+  },
+  {
+    "key": "0.998648583737586%",
+    "verified": false
+  },
+  {
+    "key": "0.999217416611481%",
+    "verified": false
+  },
+  {
+    "key": "0.999908612810212%",
+    "verified": false
+  },
+  {
+    "key": "0.999978536291447%",
+    "verified": false
+  },
+  {
+    "key": "0.9999971064845601%",
+    "verified": false
+  },
+  {
+    "key": "0.9999972004746841%",
+    "verified": false
+  },
+  {
+    "key": "0.999997765008171%",
+    "verified": false
+  },
+  {
+    "key": "0.999998881754266%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999998595912%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999999417%",
+    "verified": false
+  },
+  {
+    "key": "0.7118381886731151%",
+    "verified": false
+  },
+  {
+    "key": "0.8051432499183001%",
+    "verified": false
+  },
+  {
+    "key": "0.8198465953508159%",
+    "verified": false
+  },
+  {
+    "key": "0.8350969163584039%",
+    "verified": false
+  },
+  {
+    "key": "0.845880153121612%",
+    "verified": false
+  },
+  {
+    "key": "0.84768761108777%",
+    "verified": false
+  },
+  {
+    "key": "0.8779826829568471%",
+    "verified": false
+  },
+  {
+    "key": "0.9030854127243%",
+    "verified": false
+  },
+  {
+    "key": "0.9307984281565106%",
+    "verified": false
+  },
+  {
+    "key": "0.9610401164594436%",
+    "verified": false
+  },
+  {
+    "key": "0.9653906010855459%",
+    "verified": false
+  },
+  {
+    "key": "0.9821518008351429%",
+    "verified": false
+  },
+  {
+    "key": "0.9849386608171341%",
+    "verified": false
+  },
+  {
+    "key": "0.989485537342406%",
+    "verified": false
+  },
+  {
+    "key": "0.9916668003286401%",
+    "verified": false
+  },
+  {
+    "key": "0.992221379520168%",
+    "verified": false
+  },
+  {
+    "key": "0.997621145298681%",
+    "verified": false
+  },
+  {
+    "key": "0.998559815515774%",
+    "verified": false
+  },
+  {
+    "key": "0.9995414124568155%",
+    "verified": false
+  },
+  {
+    "key": "0.999972826194115%",
+    "verified": false
+  },
+  {
+    "key": "0.999999959683694%",
+    "verified": false
+  },
+  {
+    "key": "0.999999978928729%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999926462979%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999947929%",
+    "verified": false
+  },
+  {
+    "key": "0.70186044170607%",
+    "verified": false
+  },
+  {
+    "key": "0.7109962835603381%",
+    "verified": false
+  },
+  {
+    "key": "0.7159242964205526%",
+    "verified": false
+  },
+  {
+    "key": "0.7595460774275121%",
+    "verified": false
+  },
+  {
+    "key": "0.8200470766742517%",
+    "verified": false
+  },
+  {
+    "key": "0.8275722520460129%",
+    "verified": false
+  },
+  {
+    "key": "0.8529694712309269%",
+    "verified": false
+  },
+  {
+    "key": "0.882830910351222%",
+    "verified": false
+  },
+  {
+    "key": "0.909521502303694%",
+    "verified": false
+  },
+  {
+    "key": "0.9122086105557607%",
+    "verified": false
+  },
+  {
+    "key": "0.9525795792199439%",
+    "verified": false
+  },
+  {
+    "key": "0.9540165758772879%",
+    "verified": false
+  },
+  {
+    "key": "0.9653685287450272%",
+    "verified": false
+  },
+  {
+    "key": "0.974601551713609%",
+    "verified": false
+  },
+  {
+    "key": "0.9780108026183459%",
+    "verified": false
+  },
+  {
+    "key": "0.9803956726493782%",
+    "verified": false
+  },
+  {
+    "key": "0.9879812795187219%",
+    "verified": false
+  },
+  {
+    "key": "0.993627273028284%",
+    "verified": false
+  },
+  {
+    "key": "0.994471306826892%",
+    "verified": false
+  },
+  {
+    "key": "0.998942701200918%",
+    "verified": false
+  },
+  {
+    "key": "0.9995272846394201%",
+    "verified": false
+  },
+  {
+    "key": "0.9997122997561629%",
+    "verified": false
+  },
+  {
+    "key": "0.9999097409734391%",
+    "verified": false
+  },
+  {
+    "key": "0.9999926564204109%",
+    "verified": false
+  },
+  {
+    "key": "0.9999982472415891%",
+    "verified": false
+  },
+  {
+    "key": "0.999998548317792%",
+    "verified": false
+  },
+  {
+    "key": "0.999999311145581%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999753340421%",
+    "verified": false
+  },
+  {
+    "key": "0.999999985459024%",
+    "verified": false
+  },
+  {
+    "key": "0.99999999488518%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999967829559%",
+    "verified": false
+  },
+  {
+    "key": "0.999999998661863%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999994900577%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999998819609%",
+    "verified": false
+  },
+  {
+    "key": "0.99999999997419%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999872%",
+    "verified": false
+  },
+  {
+    "key": "Requiere verificación de especialista",
+    "verified": false
+  },
+  {
+    "key": "0.715059261223625%",
+    "verified": false
+  },
+  {
+    "key": "0.761959148820051%",
+    "verified": false
+  },
+  {
+    "key": "0.796072701596309%",
+    "verified": false
+  },
+  {
+    "key": "0.8527745080623871%",
+    "verified": false
+  },
+  {
+    "key": "0.860086045632655%",
+    "verified": false
+  },
+  {
+    "key": "0.8716121395226608%",
+    "verified": false
+  },
+  {
+    "key": "0.8831752317640258%",
+    "verified": false
+  },
+  {
+    "key": "0.8987104928967349%",
+    "verified": false
+  },
+  {
+    "key": "0.933280308279537%",
+    "verified": false
+  },
+  {
+    "key": "0.9533746760398054%",
+    "verified": false
+  },
+  {
+    "key": "0.959509800664269%",
+    "verified": false
+  },
+  {
+    "key": "0.9622449170237242%",
+    "verified": false
+  },
+  {
+    "key": "0.9639274567591809%",
+    "verified": false
+  },
+  {
+    "key": "0.9730829892456428%",
+    "verified": false
+  },
+  {
+    "key": "0.9872682269210914%",
+    "verified": false
+  },
+  {
+    "key": "0.9924215597713111%",
+    "verified": false
+  },
+  {
+    "key": "0.995255451526432%",
+    "verified": false
+  },
+  {
+    "key": "0.9959875392497071%",
+    "verified": false
+  },
+  {
+    "key": "0.997272265279399%",
+    "verified": false
+  },
+  {
+    "key": "0.9986906464790809%",
+    "verified": false
+  },
+  {
+    "key": "0.9990495898078597%",
+    "verified": false
+  },
+  {
+    "key": "0.9991904655404531%",
+    "verified": false
+  },
+  {
+    "key": "0.9997099066396409%",
+    "verified": false
+  },
+  {
+    "key": "0.999743238829104%",
+    "verified": false
+  },
+  {
+    "key": "0.9998251938913163%",
+    "verified": false
+  },
+  {
+    "key": "0.9999311033693191%",
+    "verified": false
+  },
+  {
+    "key": "0.9999884874503921%",
+    "verified": false
+  },
+  {
+    "key": "0.9999964918942085%",
+    "verified": false
+  },
+  {
+    "key": "0.999999509063877%",
+    "verified": false
+  },
+  {
+    "key": "0.999999824082802%",
+    "verified": false
+  },
+  {
+    "key": "0.999999919383851%",
+    "verified": false
+  },
+  {
+    "key": "Atheriniformes",
+    "verified": false
+  },
+  {
+    "key": "Esociformes",
+    "verified": false
+  },
+  {
+    "key": "0.702933362448954%",
+    "verified": false
+  },
+  {
+    "key": "0.7723896873319583%",
+    "verified": false
+  },
+  {
+    "key": "0.7798789983769009%",
+    "verified": false
+  },
+  {
+    "key": "0.7866115791881031%",
+    "verified": false
+  },
+  {
+    "key": "0.844890319237796%",
+    "verified": false
+  },
+  {
+    "key": "0.863724313650064%",
+    "verified": false
+  },
+  {
+    "key": "0.875326174684377%",
+    "verified": false
+  },
+  {
+    "key": "0.936268281760211%",
+    "verified": false
+  },
+  {
+    "key": "0.9434414521360049%",
+    "verified": false
+  },
+  {
+    "key": "0.953785207638542%",
+    "verified": false
+  },
+  {
+    "key": "0.9714921783938879%",
+    "verified": false
+  },
+  {
+    "key": "0.9717737069196171%",
+    "verified": false
+  },
+  {
+    "key": "0.9735193161935426%",
+    "verified": false
+  },
+  {
+    "key": "0.9772452206109691%",
+    "verified": false
+  },
+  {
+    "key": "0.9848086914978571%",
+    "verified": false
+  },
+  {
+    "key": "0.9880642853921809%",
+    "verified": false
+  },
+  {
+    "key": "0.9932579146469773%",
+    "verified": false
+  },
+  {
+    "key": "0.9956027915409866%",
+    "verified": false
+  },
+  {
+    "key": "0.9968282186636891%",
+    "verified": false
+  },
+  {
+    "key": "0.996961915937356%",
+    "verified": false
+  },
+  {
+    "key": "0.9973411136398649%",
+    "verified": false
+  },
+  {
+    "key": "0.9974336195757949%",
+    "verified": false
+  },
+  {
+    "key": "0.998763525722354%",
+    "verified": false
+  },
+  {
+    "key": "0.9992598910304827%",
+    "verified": false
+  },
+  {
+    "key": "0.9998799297863721%",
+    "verified": false
+  },
+  {
+    "key": "0.999978321530229%",
+    "verified": false
+  },
+  {
+    "key": "0.9999879269759508%",
+    "verified": false
+  },
+  {
+    "key": "0.9999992581716519%",
+    "verified": false
+  },
+  {
+    "key": "0.9999997814609829%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999446984036%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999368235%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999999984%",
+    "verified": false
+  },
+  {
+    "key": "complex",
+    "verified": false
+  },
+  {
+    "key": "0.7027236700620172%",
+    "verified": false
+  },
+  {
+    "key": "0.7106177901953259%",
+    "verified": false
+  },
+  {
+    "key": "0.735499479515479%",
+    "verified": false
+  },
+  {
+    "key": "0.7783014451057869%",
+    "verified": false
+  },
+  {
+    "key": "0.8077258412844158%",
+    "verified": false
+  },
+  {
+    "key": "0.8122291230230749%",
+    "verified": false
+  },
+  {
+    "key": "0.8162490187133215%",
+    "verified": false
+  },
+  {
+    "key": "0.833100124096657%",
+    "verified": false
+  },
+  {
+    "key": "0.8594001793691911%",
+    "verified": false
+  },
+  {
+    "key": "0.867962893458118%",
+    "verified": false
+  },
+  {
+    "key": "0.9064721472360441%",
+    "verified": false
+  },
+  {
+    "key": "0.915721795491759%",
+    "verified": false
+  },
+  {
+    "key": "0.9308185768636891%",
+    "verified": false
+  },
+  {
+    "key": "0.9313726304304059%",
+    "verified": false
+  },
+  {
+    "key": "0.9378606344719119%",
+    "verified": false
+  },
+  {
+    "key": "0.938873194418953%",
+    "verified": false
+  },
+  {
+    "key": "0.9602175020693159%",
+    "verified": false
+  },
+  {
+    "key": "0.9604333643804941%",
+    "verified": false
+  },
+  {
+    "key": "0.9674973777585449%",
+    "verified": false
+  },
+  {
+    "key": "0.9694558969406737%",
+    "verified": false
+  },
+  {
+    "key": "0.972785174531037%",
+    "verified": false
+  },
+  {
+    "key": "0.973143744652621%",
+    "verified": false
+  },
+  {
+    "key": "0.9791520739459771%",
+    "verified": false
+  },
+  {
+    "key": "0.984051237544545%",
+    "verified": false
+  },
+  {
+    "key": "0.9874122559923516%",
+    "verified": false
+  },
+  {
+    "key": "0.9882960259608966%",
+    "verified": false
+  },
+  {
+    "key": "0.992191242449641%",
+    "verified": false
+  },
+  {
+    "key": "0.9955784203345379%",
+    "verified": false
+  },
+  {
+    "key": "0.99789656649197%",
+    "verified": false
+  },
+  {
+    "key": "0.9984209013130699%",
+    "verified": false
+  },
+  {
+    "key": "0.9987129477225241%",
+    "verified": false
+  },
+  {
+    "key": "0.99892896936962%",
+    "verified": false
+  },
+  {
+    "key": "0.9990611688428817%",
+    "verified": false
+  },
+  {
+    "key": "0.999117677240471%",
+    "verified": false
+  },
+  {
+    "key": "0.9991535348399578%",
+    "verified": false
+  },
+  {
+    "key": "0.999497347486089%",
+    "verified": false
+  },
+  {
+    "key": "0.999621000246792%",
+    "verified": false
+  },
+  {
+    "key": "0.9997461120270971%",
+    "verified": false
+  },
+  {
+    "key": "0.9998551478705341%",
+    "verified": false
+  },
+  {
+    "key": "0.9999091219084141%",
+    "verified": false
+  },
+  {
+    "key": "0.999974269975599%",
+    "verified": false
+  },
+  {
+    "key": "0.9999796382576421%",
+    "verified": false
+  },
+  {
+    "key": "0.99998074692095%",
+    "verified": false
+  },
+  {
+    "key": "0.999981960355998%",
+    "verified": false
+  },
+  {
+    "key": "0.9999965204337679%",
+    "verified": false
+  },
+  {
+    "key": "0.9999967736736609%",
+    "verified": false
+  },
+  {
+    "key": "0.999997490067638%",
+    "verified": false
+  },
+  {
+    "key": "0.9999997968012828%",
+    "verified": false
+  },
+  {
+    "key": "0.9999998922025229%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999625494389%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999946555892%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999781%",
+    "verified": false
+  },
+  {
+    "key": "Monika Orler/12.09.2022",
+    "verified": false
+  },
+  {
+    "key": "Public",
+    "verified": false
+  },
+  {
+    "key": "0.7095995221355179%",
+    "verified": false
+  },
+  {
+    "key": "0.7119874377366521%",
+    "verified": false
+  },
+  {
+    "key": "0.744308465324392%",
+    "verified": false
+  },
+  {
+    "key": "0.7590015459220941%",
+    "verified": false
+  },
+  {
+    "key": "0.783153062488578%",
+    "verified": false
+  },
+  {
+    "key": "0.786352728304287%",
+    "verified": false
+  },
+  {
+    "key": "0.7913779062219379%",
+    "verified": false
+  },
+  {
+    "key": "0.800383802598604%",
+    "verified": false
+  },
+  {
+    "key": "0.8228937194964759%",
+    "verified": false
+  },
+  {
+    "key": "0.861651353380691%",
+    "verified": false
+  },
+  {
+    "key": "0.8650865506707479%",
+    "verified": false
+  },
+  {
+    "key": "0.89859546792886%",
+    "verified": false
+  },
+  {
+    "key": "0.91418640368185%",
+    "verified": false
+  },
+  {
+    "key": "0.916151955360448%",
+    "verified": false
+  },
+  {
+    "key": "0.9167105516844208%",
+    "verified": false
+  },
+  {
+    "key": "0.91994272574393%",
+    "verified": false
+  },
+  {
+    "key": "0.9434414522066391%",
+    "verified": false
+  },
+  {
+    "key": "0.946856080988367%",
+    "verified": false
+  },
+  {
+    "key": "0.956509787563104%",
+    "verified": false
+  },
+  {
+    "key": "0.958587365055653%",
+    "verified": false
+  },
+  {
+    "key": "0.9626808523138581%",
+    "verified": false
+  },
+  {
+    "key": "0.9730708079023801%",
+    "verified": false
+  },
+  {
+    "key": "0.9734334145858459%",
+    "verified": false
+  },
+  {
+    "key": "0.9763256926306499%",
+    "verified": false
+  },
+  {
+    "key": "0.982869544230316%",
+    "verified": false
+  },
+  {
+    "key": "0.98496163410235%",
+    "verified": false
+  },
+  {
+    "key": "0.9853994647266837%",
+    "verified": false
+  },
+  {
+    "key": "0.985850928184932%",
+    "verified": false
+  },
+  {
+    "key": "0.9859500241432342%",
+    "verified": false
+  },
+  {
+    "key": "0.9884295802916673%",
+    "verified": false
+  },
+  {
+    "key": "0.9884808194446757%",
+    "verified": false
+  },
+  {
+    "key": "0.989166736400538%",
+    "verified": false
+  },
+  {
+    "key": "0.989280832402792%",
+    "verified": false
+  },
+  {
+    "key": "0.9907284499066031%",
+    "verified": false
+  },
+  {
+    "key": "0.993079356460021%",
+    "verified": false
+  },
+  {
+    "key": "0.9943521137649509%",
+    "verified": false
+  },
+  {
+    "key": "0.996085440574956%",
+    "verified": false
+  },
+  {
+    "key": "0.9971515575207671%",
+    "verified": false
+  },
+  {
+    "key": "0.99740911901262%",
+    "verified": false
+  },
+  {
+    "key": "0.997681847789188%",
+    "verified": false
+  },
+  {
+    "key": "0.9990628590016856%",
+    "verified": false
+  },
+  {
+    "key": "0.9993651293632031%",
+    "verified": false
+  },
+  {
+    "key": "0.9995927173707527%",
+    "verified": false
+  },
+  {
+    "key": "0.9998007736898179%",
+    "verified": false
+  },
+  {
+    "key": "0.999808489416202%",
+    "verified": false
+  },
+  {
+    "key": "0.999913540485011%",
+    "verified": false
+  },
+  {
+    "key": "0.9999147384918431%",
+    "verified": false
+  },
+  {
+    "key": "0.999981446485064%",
+    "verified": false
+  },
+  {
+    "key": "0.999996009346254%",
+    "verified": false
+  },
+  {
+    "key": "0.9999969185721154%",
+    "verified": false
+  },
+  {
+    "key": "0.9999993636881991%",
+    "verified": false
+  },
+  {
+    "key": "0.9999998715437891%",
+    "verified": false
+  },
+  {
+    "key": "0.999999925835128%",
+    "verified": false
+  },
+  {
+    "key": "0.999999944315379%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999517122952%",
+    "verified": false
+  },
+  {
+    "key": "0.999999973934146%",
+    "verified": false
+  },
+  {
+    "key": "0.999999974174356%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999966560049%",
+    "verified": false
+  },
+  {
+    "key": "0.999999997860838%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999991177779%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999879%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999979%",
+    "verified": false
+  },
+  {
+    "key": "endémique et type",
+    "verified": false
+  },
+  {
+    "key": "0.718283967783771%",
+    "verified": false
+  },
+  {
+    "key": "0.7419622308776159%",
+    "verified": false
+  },
+  {
+    "key": "0.77312114320378%",
+    "verified": false
+  },
+  {
+    "key": "0.780703019688633%",
+    "verified": false
+  },
+  {
+    "key": "0.7940005131131209%",
+    "verified": false
+  },
+  {
+    "key": "0.802900796214992%",
+    "verified": false
+  },
+  {
+    "key": "0.8098777804469591%",
+    "verified": false
+  },
+  {
+    "key": "0.8255696878751829%",
+    "verified": false
+  },
+  {
+    "key": "0.826115490699572%",
+    "verified": false
+  },
+  {
+    "key": "0.830213504644985%",
+    "verified": false
+  },
+  {
+    "key": "0.8598141861831227%",
+    "verified": false
+  },
+  {
+    "key": "0.877721069168169%",
+    "verified": false
+  },
+  {
+    "key": "0.880420595541078%",
+    "verified": false
+  },
+  {
+    "key": "0.8828746072352891%",
+    "verified": false
+  },
+  {
+    "key": "0.898173477432776%",
+    "verified": false
+  },
+  {
+    "key": "0.8987389570684391%",
+    "verified": false
+  },
+  {
+    "key": "0.899633645694532%",
+    "verified": false
+  },
+  {
+    "key": "0.926827989039506%",
+    "verified": false
+  },
+  {
+    "key": "0.9434410319152303%",
+    "verified": false
+  },
+  {
+    "key": "0.954329236628343%",
+    "verified": false
+  },
+  {
+    "key": "0.955766214734274%",
+    "verified": false
+  },
+  {
+    "key": "0.9586865765776921%",
+    "verified": false
+  },
+  {
+    "key": "0.9590789783034401%",
+    "verified": false
+  },
+  {
+    "key": "0.964223326781293%",
+    "verified": false
+  },
+  {
+    "key": "0.967437127814572%",
+    "verified": false
+  },
+  {
+    "key": "0.9731215841974685%",
+    "verified": false
+  },
+  {
+    "key": "0.976587095946244%",
+    "verified": false
+  },
+  {
+    "key": "0.97741665688769%",
+    "verified": false
+  },
+  {
+    "key": "0.979978241663644%",
+    "verified": false
+  },
+  {
+    "key": "0.9809306123797444%",
+    "verified": false
+  },
+  {
+    "key": "0.981869404606812%",
+    "verified": false
+  },
+  {
+    "key": "0.9846137431600172%",
+    "verified": false
+  },
+  {
+    "key": "0.9854857643130172%",
+    "verified": false
+  },
+  {
+    "key": "0.985796038292681%",
+    "verified": false
+  },
+  {
+    "key": "0.991366818654203%",
+    "verified": false
+  },
+  {
+    "key": "0.992263466120233%",
+    "verified": false
+  },
+  {
+    "key": "0.993574809009044%",
+    "verified": false
+  },
+  {
+    "key": "0.9958504361914147%",
+    "verified": false
+  },
+  {
+    "key": "0.996374539553506%",
+    "verified": false
+  },
+  {
+    "key": "0.996648815769403%",
+    "verified": false
+  },
+  {
+    "key": "0.9967374831086171%",
+    "verified": false
+  },
+  {
+    "key": "0.997197969207746%",
+    "verified": false
+  },
+  {
+    "key": "0.997288863969243%",
+    "verified": false
+  },
+  {
+    "key": "0.998615090475907%",
+    "verified": false
+  },
+  {
+    "key": "0.999362280891249%",
+    "verified": false
+  },
+  {
+    "key": "0.9995069419634759%",
+    "verified": false
+  },
+  {
+    "key": "0.999525234563614%",
+    "verified": false
+  },
+  {
+    "key": "0.9995764503836809%",
+    "verified": false
+  },
+  {
+    "key": "0.9996618298256026%",
+    "verified": false
+  },
+  {
+    "key": "0.9996957756928808%",
+    "verified": false
+  },
+  {
+    "key": "0.9997003456448961%",
+    "verified": false
+  },
+  {
+    "key": "0.999764685431688%",
+    "verified": false
+  },
+  {
+    "key": "0.999960590690731%",
+    "verified": false
+  },
+  {
+    "key": "0.999971707242923%",
+    "verified": false
+  },
+  {
+    "key": "0.9999904907840942%",
+    "verified": false
+  },
+  {
+    "key": "0.999995032681521%",
+    "verified": false
+  },
+  {
+    "key": "0.999997708737527%",
+    "verified": false
+  },
+  {
+    "key": "0.9999995568185129%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999706372141%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999996737641%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999992095%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999716%",
+    "verified": false
+  },
+  {
+    "key": "0.99999999999999%",
+    "verified": false
+  },
+  {
+    "key": "Beloniformes",
+    "verified": false
+  },
+  {
+    "key": "Data",
+    "verified": false
+  },
+  {
+    "key": "Error--probable",
+    "verified": false
+  },
+  {
+    "key": "Gasterosteiformes",
+    "verified": false
+  },
+  {
+    "key": "0.7062679992907959%",
+    "verified": false
+  },
+  {
+    "key": "0.7064945105425309%",
+    "verified": false
+  },
+  {
+    "key": "0.713147376800948%",
+    "verified": false
+  },
+  {
+    "key": "0.718384420622127%",
+    "verified": false
+  },
+  {
+    "key": "0.7538426707645741%",
+    "verified": false
+  },
+  {
+    "key": "0.7585487034622191%",
+    "verified": false
+  },
+  {
+    "key": "0.760809450846266%",
+    "verified": false
+  },
+  {
+    "key": "0.7609879694371828%",
+    "verified": false
+  },
+  {
+    "key": "0.763444480689844%",
+    "verified": false
+  },
+  {
+    "key": "0.7773990448825316%",
+    "verified": false
+  },
+  {
+    "key": "0.7896377932988573%",
+    "verified": false
+  },
+  {
+    "key": "0.8102573745040579%",
+    "verified": false
+  },
+  {
+    "key": "0.8122896351441279%",
+    "verified": false
+  },
+  {
+    "key": "0.8149271733179968%",
+    "verified": false
+  },
+  {
+    "key": "0.835158941108164%",
+    "verified": false
+  },
+  {
+    "key": "0.8421641840051962%",
+    "verified": false
+  },
+  {
+    "key": "0.8489923281068109%",
+    "verified": false
+  },
+  {
+    "key": "0.861166040269403%",
+    "verified": false
+  },
+  {
+    "key": "0.876864512085305%",
+    "verified": false
+  },
+  {
+    "key": "0.8852952062532551%",
+    "verified": false
+  },
+  {
+    "key": "0.888441610149222%",
+    "verified": false
+  },
+  {
+    "key": "0.8991529719317309%",
+    "verified": false
+  },
+  {
+    "key": "0.9022446638364681%",
+    "verified": false
+  },
+  {
+    "key": "0.9085904097305308%",
+    "verified": false
+  },
+  {
+    "key": "0.911776469898285%",
+    "verified": false
+  },
+  {
+    "key": "0.914037912886859%",
+    "verified": false
+  },
+  {
+    "key": "0.927836938007504%",
+    "verified": false
+  },
+  {
+    "key": "0.930010346361783%",
+    "verified": false
+  },
+  {
+    "key": "0.935030831972054%",
+    "verified": false
+  },
+  {
+    "key": "0.938164356087495%",
+    "verified": false
+  },
+  {
+    "key": "0.9423444668328009%",
+    "verified": false
+  },
+  {
+    "key": "0.955165340692594%",
+    "verified": false
+  },
+  {
+    "key": "0.9574131965929821%",
+    "verified": false
+  },
+  {
+    "key": "0.960742026652337%",
+    "verified": false
+  },
+  {
+    "key": "0.9770434742949531%",
+    "verified": false
+  },
+  {
+    "key": "0.978282279068922%",
+    "verified": false
+  },
+  {
+    "key": "0.9816497232370386%",
+    "verified": false
+  },
+  {
+    "key": "0.98802322841975%",
+    "verified": false
+  },
+  {
+    "key": "0.9928610335225309%",
+    "verified": false
+  },
+  {
+    "key": "0.9928999174240971%",
+    "verified": false
+  },
+  {
+    "key": "0.996637397694795%",
+    "verified": false
+  },
+  {
+    "key": "0.996976558089382%",
+    "verified": false
+  },
+  {
+    "key": "0.997660302853554%",
+    "verified": false
+  },
+  {
+    "key": "0.997828970583486%",
+    "verified": false
+  },
+  {
+    "key": "0.998274576458886%",
+    "verified": false
+  },
+  {
+    "key": "0.9987549169147371%",
+    "verified": false
+  },
+  {
+    "key": "0.999111197898645%",
+    "verified": false
+  },
+  {
+    "key": "0.999295159023473%",
+    "verified": false
+  },
+  {
+    "key": "0.9994967352490559%",
+    "verified": false
+  },
+  {
+    "key": "0.999600806684008%",
+    "verified": false
+  },
+  {
+    "key": "0.9996769997073419%",
+    "verified": false
+  },
+  {
+    "key": "0.999703096498895%",
+    "verified": false
+  },
+  {
+    "key": "0.9999011976489824%",
+    "verified": false
+  },
+  {
+    "key": "0.9999337406281794%",
+    "verified": false
+  },
+  {
+    "key": "0.999955482751986%",
+    "verified": false
+  },
+  {
+    "key": "0.9999714753401965%",
+    "verified": false
+  },
+  {
+    "key": "0.999977261581057%",
+    "verified": false
+  },
+  {
+    "key": "0.999978619900106%",
+    "verified": false
+  },
+  {
+    "key": "0.9999871850250329%",
+    "verified": false
+  },
+  {
+    "key": "0.999988379512458%",
+    "verified": false
+  },
+  {
+    "key": "0.999988948712047%",
+    "verified": false
+  },
+  {
+    "key": "0.9999923054014801%",
+    "verified": false
+  },
+  {
+    "key": "0.999993149536197%",
+    "verified": false
+  },
+  {
+    "key": "0.9999963012296196%",
+    "verified": false
+  },
+  {
+    "key": "0.9999975604587901%",
+    "verified": false
+  },
+  {
+    "key": "0.9999990608486518%",
+    "verified": false
+  },
+  {
+    "key": "0.999999130325307%",
+    "verified": false
+  },
+  {
+    "key": "0.9999993146461948%",
+    "verified": false
+  },
+  {
+    "key": "0.999999497360198%",
+    "verified": false
+  },
+  {
+    "key": "0.99999955013702%",
+    "verified": false
+  },
+  {
+    "key": "0.9999996712482301%",
+    "verified": false
+  },
+  {
+    "key": "0.999999889018908%",
+    "verified": false
+  },
+  {
+    "key": "0.9999998963725171%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999649539809%",
+    "verified": false
+  },
+  {
+    "key": "0.999999982727213%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999776159%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999999996%",
+    "verified": false
+  },
+  {
+    "key": "97",
+    "verified": false
+  },
+  {
+    "key": "Petromyzontiformes",
+    "verified": false
+  },
+  {
+    "key": "0.7022076309642762%",
+    "verified": false
+  },
+  {
+    "key": "0.7078796903263481%",
+    "verified": false
+  },
+  {
+    "key": "0.741688298404659%",
+    "verified": false
+  },
+  {
+    "key": "0.7565050893522299%",
+    "verified": false
+  },
+  {
+    "key": "0.756962727281245%",
+    "verified": false
+  },
+  {
+    "key": "0.781227813245063%",
+    "verified": false
+  },
+  {
+    "key": "0.7830355036674541%",
+    "verified": false
+  },
+  {
+    "key": "0.794377420161639%",
+    "verified": false
+  },
+  {
+    "key": "0.811986526972879%",
+    "verified": false
+  },
+  {
+    "key": "0.817240314518896%",
+    "verified": false
+  },
+  {
+    "key": "0.824800990776883%",
+    "verified": false
+  },
+  {
+    "key": "0.834990028346345%",
+    "verified": false
+  },
+  {
+    "key": "0.83985165920808%",
+    "verified": false
+  },
+  {
+    "key": "0.840133188824883%",
+    "verified": false
+  },
+  {
+    "key": "0.859657974107205%",
+    "verified": false
+  },
+  {
+    "key": "0.887314372203583%",
+    "verified": false
+  },
+  {
+    "key": "0.8929169528735469%",
+    "verified": false
+  },
+  {
+    "key": "0.893047498802105%",
+    "verified": false
+  },
+  {
+    "key": "0.9001234025899671%",
+    "verified": false
+  },
+  {
+    "key": "0.911059088178053%",
+    "verified": false
+  },
+  {
+    "key": "0.9252955101759972%",
+    "verified": false
+  },
+  {
+    "key": "0.930481251064792%",
+    "verified": false
+  },
+  {
+    "key": "0.9331295465488337%",
+    "verified": false
+  },
+  {
+    "key": "0.9399472966283609%",
+    "verified": false
+  },
+  {
+    "key": "0.9500677859041969%",
+    "verified": false
+  },
+  {
+    "key": "0.963440381932038%",
+    "verified": false
+  },
+  {
+    "key": "0.965943250688004%",
+    "verified": false
+  },
+  {
+    "key": "0.9660061047931859%",
+    "verified": false
+  },
+  {
+    "key": "0.968250023785615%",
+    "verified": false
+  },
+  {
+    "key": "0.969546573101952%",
+    "verified": false
+  },
+  {
+    "key": "0.973271334113419%",
+    "verified": false
+  },
+  {
+    "key": "0.974997304708155%",
+    "verified": false
+  },
+  {
+    "key": "0.9763321950564054%",
+    "verified": false
+  },
+  {
+    "key": "0.9767983912479591%",
+    "verified": false
+  },
+  {
+    "key": "0.978267076100114%",
+    "verified": false
+  },
+  {
+    "key": "0.9799516135231809%",
+    "verified": false
+  },
+  {
+    "key": "0.981373921670833%",
+    "verified": false
+  },
+  {
+    "key": "0.982482386380182%",
+    "verified": false
+  },
+  {
+    "key": "0.984741862293521%",
+    "verified": false
+  },
+  {
+    "key": "0.985903026710404%",
+    "verified": false
+  },
+  {
+    "key": "0.988887046825017%",
+    "verified": false
+  },
+  {
+    "key": "0.9889021424784928%",
+    "verified": false
+  },
+  {
+    "key": "0.990217426097821%",
+    "verified": false
+  },
+  {
+    "key": "0.9906651611327149%",
+    "verified": false
+  },
+  {
+    "key": "0.9924178087969994%",
+    "verified": false
+  },
+  {
+    "key": "0.9924491471738329%",
+    "verified": false
+  },
+  {
+    "key": "0.993663820912247%",
+    "verified": false
+  },
+  {
+    "key": "0.9949375320672453%",
+    "verified": false
+  },
+  {
+    "key": "0.996768765142217%",
+    "verified": false
+  },
+  {
+    "key": "0.997544212612372%",
+    "verified": false
+  },
+  {
+    "key": "0.9976776274981421%",
+    "verified": false
+  },
+  {
+    "key": "0.9980233940529883%",
+    "verified": false
+  },
+  {
+    "key": "0.9981597656860791%",
+    "verified": false
+  },
+  {
+    "key": "0.998491412909624%",
+    "verified": false
+  },
+  {
+    "key": "0.9986706318006461%",
+    "verified": false
+  },
+  {
+    "key": "0.998701224673984%",
+    "verified": false
+  },
+  {
+    "key": "0.9987107256625991%",
+    "verified": false
+  },
+  {
+    "key": "0.9990977857713901%",
+    "verified": false
+  },
+  {
+    "key": "0.999570385431249%",
+    "verified": false
+  },
+  {
+    "key": "0.9995978369247008%",
+    "verified": false
+  },
+  {
+    "key": "0.9996245044714175%",
+    "verified": false
+  },
+  {
+    "key": "0.9996889667787823%",
+    "verified": false
+  },
+  {
+    "key": "0.99972225565256%",
+    "verified": false
+  },
+  {
+    "key": "0.999728079030644%",
+    "verified": false
+  },
+  {
+    "key": "0.9998680824885807%",
+    "verified": false
+  },
+  {
+    "key": "0.9999105198542593%",
+    "verified": false
+  },
+  {
+    "key": "0.999969942559357%",
+    "verified": false
+  },
+  {
+    "key": "0.9999699725861079%",
+    "verified": false
+  },
+  {
+    "key": "0.9999795700469641%",
+    "verified": false
+  },
+  {
+    "key": "0.9999857373004403%",
+    "verified": false
+  },
+  {
+    "key": "0.9999858562764041%",
+    "verified": false
+  },
+  {
+    "key": "0.9999874757162259%",
+    "verified": false
+  },
+  {
+    "key": "0.9999876551316594%",
+    "verified": false
+  },
+  {
+    "key": "0.999988210205155%",
+    "verified": false
+  },
+  {
+    "key": "0.9999884870038441%",
+    "verified": false
+  },
+  {
+    "key": "0.9999906148850221%",
+    "verified": false
+  },
+  {
+    "key": "0.999995120524856%",
+    "verified": false
+  },
+  {
+    "key": "0.99999643851182%",
+    "verified": false
+  },
+  {
+    "key": "0.999997124028129%",
+    "verified": false
+  },
+  {
+    "key": "0.9999972538879021%",
+    "verified": false
+  },
+  {
+    "key": "0.999997920321511%",
+    "verified": false
+  },
+  {
+    "key": "0.9999984535085981%",
+    "verified": false
+  },
+  {
+    "key": "0.9999986732701%",
+    "verified": false
+  },
+  {
+    "key": "0.999999210132006%",
+    "verified": false
+  },
+  {
+    "key": "0.9999993024360201%",
+    "verified": false
+  },
+  {
+    "key": "0.999999458309641%",
+    "verified": false
+  },
+  {
+    "key": "0.999999689364782%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999185736491%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999326108341%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999695499759%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999709526421%",
+    "verified": false
+  },
+  {
+    "key": "0.999999989894962%",
+    "verified": false
+  },
+  {
+    "key": "0.999999996367876%",
+    "verified": false
+  },
+  {
+    "key": "0.999999997060896%",
+    "verified": false
+  },
+  {
+    "key": "0.999999998716283%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999827465%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999998350954%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999998510418%",
+    "verified": false
+  },
+  {
+    "key": "0.999999999962006%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999931362%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999469%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999999574%",
+    "verified": false
+  },
+  {
+    "key": "100% a familia | 100% a género | 100% a especie",
+    "verified": false
+  },
+  {
+    "key": "Squaliformes",
+    "verified": false
+  },
+  {
+    "key": "cf",
+    "verified": false
+  },
+  {
+    "key": "0.7011212671813386%",
+    "verified": false
+  },
+  {
+    "key": "0.702137938807702%",
+    "verified": false
+  },
+  {
+    "key": "0.7061952257101499%",
+    "verified": false
+  },
+  {
+    "key": "0.713198327105109%",
+    "verified": false
+  },
+  {
+    "key": "0.7177065207323%",
+    "verified": false
+  },
+  {
+    "key": "0.730164450235003%",
+    "verified": false
+  },
+  {
+    "key": "0.7389938379430979%",
+    "verified": false
+  },
+  {
+    "key": "0.7393047529695072%",
+    "verified": false
+  },
+  {
+    "key": "0.7507311197781441%",
+    "verified": false
+  },
+  {
+    "key": "0.7567409695406919%",
+    "verified": false
+  },
+  {
+    "key": "0.76669287858931%",
+    "verified": false
+  },
+  {
+    "key": "0.7788727365774991%",
+    "verified": false
+  },
+  {
+    "key": "0.7842624368236379%",
+    "verified": false
+  },
+  {
+    "key": "0.7849316576616606%",
+    "verified": false
+  },
+  {
+    "key": "0.798797816357494%",
+    "verified": false
+  },
+  {
+    "key": "0.8008319925648492%",
+    "verified": false
+  },
+  {
+    "key": "0.8032552254708231%",
+    "verified": false
+  },
+  {
+    "key": "0.8108529496995419%",
+    "verified": false
+  },
+  {
+    "key": "0.8154517838765791%",
+    "verified": false
+  },
+  {
+    "key": "0.8212285814490569%",
+    "verified": false
+  },
+  {
+    "key": "0.8319026305146859%",
+    "verified": false
+  },
+  {
+    "key": "0.8500948296784809%",
+    "verified": false
+  },
+  {
+    "key": "0.859651809591688%",
+    "verified": false
+  },
+  {
+    "key": "0.8599663029229342%",
+    "verified": false
+  },
+  {
+    "key": "0.8616029659453199%",
+    "verified": false
+  },
+  {
+    "key": "0.86309204895946%",
+    "verified": false
+  },
+  {
+    "key": "0.863746731887106%",
+    "verified": false
+  },
+  {
+    "key": "0.8647870563212929%",
+    "verified": false
+  },
+  {
+    "key": "0.868537916885075%",
+    "verified": false
+  },
+  {
+    "key": "0.8705979480159054%",
+    "verified": false
+  },
+  {
+    "key": "0.8720361968270334%",
+    "verified": false
+  },
+  {
+    "key": "0.875609071705325%",
+    "verified": false
+  },
+  {
+    "key": "0.884870725896718%",
+    "verified": false
+  },
+  {
+    "key": "0.8852889151069301%",
+    "verified": false
+  },
+  {
+    "key": "0.8878310819486329%",
+    "verified": false
+  },
+  {
+    "key": "0.888558320435767%",
+    "verified": false
+  },
+  {
+    "key": "0.893297254143092%",
+    "verified": false
+  },
+  {
+    "key": "0.894883783506624%",
+    "verified": false
+  },
+  {
+    "key": "0.896939936294501%",
+    "verified": false
+  },
+  {
+    "key": "0.908955114877492%",
+    "verified": false
+  },
+  {
+    "key": "0.9098704668917491%",
+    "verified": false
+  },
+  {
+    "key": "0.9179046298120054%",
+    "verified": false
+  },
+  {
+    "key": "0.9223434099527%",
+    "verified": false
+  },
+  {
+    "key": "0.9228082196412459%",
+    "verified": false
+  },
+  {
+    "key": "0.9236098389749041%",
+    "verified": false
+  },
+  {
+    "key": "0.927543856568048%",
+    "verified": false
+  },
+  {
+    "key": "0.9282012360678308%",
+    "verified": false
+  },
+  {
+    "key": "0.930940351877881%",
+    "verified": false
+  },
+  {
+    "key": "0.936490280255621%",
+    "verified": false
+  },
+  {
+    "key": "0.938012596681042%",
+    "verified": false
+  },
+  {
+    "key": "0.94608764960634%",
+    "verified": false
+  },
+  {
+    "key": "0.9476886573586101%",
+    "verified": false
+  },
+  {
+    "key": "0.948991676324682%",
+    "verified": false
+  },
+  {
+    "key": "0.9522165418658921%",
+    "verified": false
+  },
+  {
+    "key": "0.9543981412289091%",
+    "verified": false
+  },
+  {
+    "key": "0.9572816958566991%",
+    "verified": false
+  },
+  {
+    "key": "0.958498602084918%",
+    "verified": false
+  },
+  {
+    "key": "0.9691388279150541%",
+    "verified": false
+  },
+  {
+    "key": "0.9747919694876659%",
+    "verified": false
+  },
+  {
+    "key": "0.9754068585503809%",
+    "verified": false
+  },
+  {
+    "key": "0.9764773319274008%",
+    "verified": false
+  },
+  {
+    "key": "0.9777395201023761%",
+    "verified": false
+  },
+  {
+    "key": "0.9792086597671713%",
+    "verified": false
+  },
+  {
+    "key": "0.9806376799274741%",
+    "verified": false
+  },
+  {
+    "key": "0.9817098870971537%",
+    "verified": false
+  },
+  {
+    "key": "0.9899521293063921%",
+    "verified": false
+  },
+  {
+    "key": "0.991493263865918%",
+    "verified": false
+  },
+  {
+    "key": "0.9921903068291409%",
+    "verified": false
+  },
+  {
+    "key": "0.99283850209868%",
+    "verified": false
+  },
+  {
+    "key": "0.9940837173392477%",
+    "verified": false
+  },
+  {
+    "key": "0.994998240071716%",
+    "verified": false
+  },
+  {
+    "key": "0.995099116512984%",
+    "verified": false
+  },
+  {
+    "key": "0.9954516847396809%",
+    "verified": false
+  },
+  {
+    "key": "0.9960593918171691%",
+    "verified": false
+  },
+  {
+    "key": "0.9962376631507951%",
+    "verified": false
+  },
+  {
+    "key": "0.996243071955394%",
+    "verified": false
+  },
+  {
+    "key": "0.9965490096638057%",
+    "verified": false
+  },
+  {
+    "key": "0.9968427462691879%",
+    "verified": false
+  },
+  {
+    "key": "0.997095479027131%",
+    "verified": false
+  },
+  {
+    "key": "0.9974355660002819%",
+    "verified": false
+  },
+  {
+    "key": "0.9976414570642491%",
+    "verified": false
+  },
+  {
+    "key": "0.998708768817595%",
+    "verified": false
+  },
+  {
+    "key": "0.9987425481776221%",
+    "verified": false
+  },
+  {
+    "key": "0.998745688641957%",
+    "verified": false
+  },
+  {
+    "key": "0.998909479604014%",
+    "verified": false
+  },
+  {
+    "key": "0.99907618635684%",
+    "verified": false
+  },
+  {
+    "key": "0.999129361543044%",
+    "verified": false
+  },
+  {
+    "key": "0.9992144980130551%",
+    "verified": false
+  },
+  {
+    "key": "0.9992186850333679%",
+    "verified": false
+  },
+  {
+    "key": "0.9992688357225921%",
+    "verified": false
+  },
+  {
+    "key": "0.999437845888496%",
+    "verified": false
+  },
+  {
+    "key": "0.9996208218496371%",
+    "verified": false
+  },
+  {
+    "key": "0.999648042482119%",
+    "verified": false
+  },
+  {
+    "key": "0.999658142198379%",
+    "verified": false
+  },
+  {
+    "key": "0.999678652269854%",
+    "verified": false
+  },
+  {
+    "key": "0.9997044855444759%",
+    "verified": false
+  },
+  {
+    "key": "0.99973320074089%",
+    "verified": false
+  },
+  {
+    "key": "0.9997390249010929%",
+    "verified": false
+  },
+  {
+    "key": "0.999827586707136%",
+    "verified": false
+  },
+  {
+    "key": "0.9998288586197621%",
+    "verified": false
+  },
+  {
+    "key": "0.9998795870288171%",
+    "verified": false
+  },
+  {
+    "key": "0.999887622912537%",
+    "verified": false
+  },
+  {
+    "key": "0.999917916789573%",
+    "verified": false
+  },
+  {
+    "key": "0.999924614446878%",
+    "verified": false
+  },
+  {
+    "key": "0.999929317015659%",
+    "verified": false
+  },
+  {
+    "key": "0.999945489249584%",
+    "verified": false
+  },
+  {
+    "key": "0.999954022620852%",
+    "verified": false
+  },
+  {
+    "key": "0.9999637943873209%",
+    "verified": false
+  },
+  {
+    "key": "0.999976676734629%",
+    "verified": false
+  },
+  {
+    "key": "0.999985103894141%",
+    "verified": false
+  },
+  {
+    "key": "0.9999867370478441%",
+    "verified": false
+  },
+  {
+    "key": "0.9999877265964341%",
+    "verified": false
+  },
+  {
+    "key": "0.999989253814467%",
+    "verified": false
+  },
+  {
+    "key": "0.999994416473998%",
+    "verified": false
+  },
+  {
+    "key": "0.9999963879855791%",
+    "verified": false
+  },
+  {
+    "key": "0.999998095582653%",
+    "verified": false
+  },
+  {
+    "key": "0.999998340300442%",
+    "verified": false
+  },
+  {
+    "key": "0.9999986366493081%",
+    "verified": false
+  },
+  {
+    "key": "0.9999993196982204%",
+    "verified": false
+  },
+  {
+    "key": "0.9999995116039448%",
+    "verified": false
+  },
+  {
+    "key": "0.9999995397377479%",
+    "verified": false
+  },
+  {
+    "key": "0.9999998926194641%",
+    "verified": false
+  },
+  {
+    "key": "0.999999924996173%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999466762769%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999889846%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999892586972%",
+    "verified": false
+  },
+  {
+    "key": "0.999999995946548%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999977396969%",
+    "verified": false
+  },
+  {
+    "key": "0.999999997854103%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999989783248%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999991151801%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999996940687%",
+    "verified": false
+  },
+  {
+    "key": "0.9999999999997726%",
+    "verified": false
+  },
+  {
+    "key": "Amiiformes",
+    "verified": false
+  },
+  {
+    "key": "nr.",
+    "verified": false
   }
 ]
