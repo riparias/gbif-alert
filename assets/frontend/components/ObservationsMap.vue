@@ -2,7 +2,7 @@
 import { ref, watch, onMounted, onUnmounted, markRaw } from "vue";
 import { debounce } from "lodash";
 import { useI18n } from "vue-i18n";
-import { Collection, Map as OLMap, Overlay } from "ol";
+import { Collection, Map as OLMap } from "ol";
 import ScaleLine from "ol/control/ScaleLine";
 import VectorTileLayer from "ol/layer/VectorTile";
 import VectorLayer from "ol/layer/Vector";
@@ -15,18 +15,23 @@ import { scaleSequentialLog } from "d3-scale";
 import { interpolateReds } from "d3-scale-chromatic";
 import { hsl } from "d3-color";
 import Slider from "primevue/slider";
-import { useRouter, useRoute } from "vue-router";
 import { encodeIdList } from "../utils/idLists";
 import { useFiltersStore } from "../stores/filters";
 import { useResultsStore } from "../stores/results";
 import BaseMap from "./BaseMap.vue";
-import SpeciesName from "./SpeciesName.vue";
+import type { Coordinate } from "ol/coordinate";
+import { DETAILS_DRAWER_WIDTH, type MapObservation } from "./mapObservation";
+import { useBreakpoint } from "../composables/useBreakpoint";
 import { getNavConfig } from "../utils/navConfig";
 import { useFillToViewportBottom } from "../composables/useFillToViewportBottom";
 
 const { t } = useI18n();
-const router = useRouter();
-const route = useRoute();
+// The observations under a click on the points layer, newest first. Empty
+// when the click hit nothing.
+const emit = defineEmits<{ select: [observations: MapObservation[]] }>();
+// The observation open in the details drawer, highlighted on the map.
+const props = defineProps<{ selectedStableId: string | null }>();
+const { isMobile } = useBreakpoint();
 const store = useFiltersStore();
 const resultsStore = useResultsStore();
 
@@ -52,14 +57,12 @@ const mapHeight = useFillToViewportBottom(
     () => baseMapRef.value?.$el as HTMLElement | undefined,
     MIN_MAP_HEIGHT_PX,
 );
-const popupEl = ref<HTMLElement | null>(null);
 
 // --- OL objects (kept outside Vue reactivity) ---
 
 let olMap: OLMap | null = null;
 let aggregatedLayer: VectorTileLayer | null = null;
 let simpleLayer: VectorTileLayer | null = null;
-let popupOverlay: Overlay | null = null;
 const areasCollection = markRaw(new Collection<VectorLayer<any>>());
 
 // --- Hex color scale state ---
@@ -75,12 +78,6 @@ const LEGEND_GRADIENT = `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1]
 
 // Current view zoom, to hide the hexagon legend once points take over
 const zoom = ref<number>(mapCfg.initialPosition.initialZoom);
-
-// --- Popup content (visibility is managed by OL via overlay.setPosition) ---
-
-const popupObservations = ref<
-    Array<{ gbifId: string; scientificName: string; vernacularName: string; stableId: string }>
->([]);
 
 // Zoom level at which layers switch from aggregated hexagons to individual points
 const LAYER_SWITCH_ZOOM = 13;
@@ -152,16 +149,39 @@ function createAggregatedLayer(): VectorTileLayer {
     });
 }
 
+const POINT_STYLE = new Style({
+    image: new OLCircle({ radius: 7, fill: new Fill({ color: "red" }) }),
+});
+// Bigger, with a white ring and a dark edge so it reads on any base layer, and
+// drawn above the other points (several can share the location).
+const SELECTED_POINT_STYLE = new Style({
+    image: new OLCircle({
+        radius: 11,
+        fill: new Fill({ color: "red" }),
+        stroke: new Stroke({ color: "#fff", width: 3 }),
+    }),
+    zIndex: 1,
+});
+const SELECTED_POINT_EDGE_STYLE = new Style({
+    image: new OLCircle({ radius: 13, stroke: new Stroke({ color: "#1e293b", width: 1.5 }) }),
+    zIndex: 1,
+});
+
 function createSimpleLayer(): VectorTileLayer {
     const qs = buildLegacyParams();
     return new VectorTileLayer({
         source: new VectorTileSource({
-            format: new MVT(),
+            // The observation's stable_id becomes the feature id (and leaves
+            // the properties). Hit detection deduplicates on it, so a click
+            // lists an observation once even when the map holds two copies of
+            // it (e.g. from two loaded copies of a tile).
+            format: new MVT({ idProperty: "stable_id" }),
             url: mapCfg.tileServerUrlTemplate + (qs ? `?${qs}` : ""),
         }),
-        style: new Style({
-            image: new OLCircle({ radius: 7, fill: new Fill({ color: "red" }) }),
-        }),
+        style: (feature) =>
+            feature.getId() === props.selectedStableId
+                ? [SELECTED_POINT_STYLE, SELECTED_POINT_EDGE_STYLE]
+                : POINT_STYLE,
         opacity: opacity.value,
         minZoom: LAYER_SWITCH_ZOOM,
     });
@@ -227,12 +247,37 @@ const debouncedRefresh = debounce(() => {
     void refreshAreaOverlays(store.areaIds);
 }, 300);
 
-function openObservationFromMap(stableId: string) {
-    popupOverlay!.setPosition(undefined); // close the popup
-    router.replace({ query: { ...route.query, obs: stableId } });
+// The details drawer covers the right of the window (it is not modal here, so
+// the map stays clickable). Pan so a clicked point that would end up under it
+// lands in the middle of the part of the map left visible instead.
+function keepClearOfDrawer(coordinate: Coordinate): void {
+    if (!olMap || isMobile.value) return; // Full-width drawer: nothing stays visible
+    const view = olMap.getView();
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const drawerWidth = Math.min(
+        DETAILS_DRAWER_WIDTH.maxRem * rem,
+        (DETAILS_DRAWER_WIDTH.maxVw / 100) * window.innerWidth,
+    );
+    const mapRect = olMap.getTargetElement().getBoundingClientRect();
+    const visibleWidth = Math.min(mapRect.right, window.innerWidth - drawerWidth) - mapRect.left;
+    const MARGIN_PX = 40;
+    const pixelX = olMap.getPixelFromCoordinate(coordinate)[0];
+    if (pixelX < visibleWidth - MARGIN_PX || visibleWidth < 2 * MARGIN_PX) return;
+
+    const [centerX, centerY] = view.getCenter()!;
+    view.animate({
+        center: [centerX + (pixelX - visibleWidth / 2) * view.getResolution()!, centerY],
+        duration: 300,
+    });
 }
 
 // --- Watchers ---
+
+// Restyle the points when another observation opens (or the drawer closes).
+watch(
+    () => props.selectedStableId,
+    () => simpleLayer?.changed(),
+);
 
 // Refresh color scale when min/max arrives after an async load
 watch([hexMin, hexMax], () => {
@@ -272,36 +317,30 @@ onMounted(() => {
         }),
     );
 
-    // stopEvent: true so that clicks on the popup don't propagate to the map
-    popupOverlay = markRaw(new Overlay({ element: popupEl.value!, stopEvent: true }));
-    olMap.addOverlay(popupOverlay);
-
     replaceDataLayers();
     void refreshAreaOverlays(store.areaIds);
 
     olMap.on("click", (evt) => {
-        const zoom = olMap!.getView().getZoom() ?? 0;
-        if (zoom < LAYER_SWITCH_ZOOM) {
-            popupOverlay!.setPosition(undefined);
-            return;
-        }
+        // Below the switch zoom the click lands on a hexagon, not on observations.
+        if ((olMap!.getView().getZoom() ?? 0) < LAYER_SWITCH_ZOOM) return;
 
-        const features = olMap!.getFeaturesAtPixel(evt.pixel);
-        if (features.length === 0) {
-            popupOverlay!.setPosition(undefined);
-            return;
-        }
-
-        popupObservations.value = features.map((f) => {
+        // Restricted to the points layer: area outlines are features too.
+        const features = olMap!.getFeaturesAtPixel(evt.pixel, {
+            layerFilter: (layer) => layer === simpleLayer,
+        });
+        const observations = features.map((f) => {
             const props = f.getProperties();
             return {
-                gbifId: String(props["gbif_id"]),
+                stableId: f.getId() as string,
+                date: props["date"] as string,
                 scientificName: props["scientific_name"] as string,
                 vernacularName: (props["vernacular_name"] as string) || "",
-                stableId: props["stable_id"] as string,
             };
         });
-        popupOverlay!.setPosition(evt.coordinate);
+        // YYYY-MM-DD sorts as a string.
+        observations.sort((a, b) => b.date.localeCompare(a.date));
+        emit("select", observations);
+        if (observations.length > 0) keepClearOfDrawer(evt.coordinate);
     });
 });
 
@@ -334,24 +373,6 @@ onUnmounted(() => {
                 <span>{{ hexMin }}</span>
                 <span>{{ hexMax }}</span>
             </div>
-        </div>
-
-        <!-- Observation popup (OL Overlay positions this at the click coordinate) -->
-        <div ref="popupEl" class="map-popup">
-            <button class="popup-close" @click="popupOverlay?.setPosition(undefined)">
-                &#x2715;
-            </button>
-            <ul class="popup-list">
-                <li v-for="obs in popupObservations" :key="obs.gbifId">
-                    <a href="#" @click.prevent="openObservationFromMap(obs.stableId)">
-                        <SpeciesName
-                            :scientific-name="obs.scientificName"
-                            :vernacular-name="obs.vernacularName"
-                        />
-                    </a>
-                    <span class="popup-gbif-id"> - {{ obs.gbifId }}</span>
-                </li>
-            </ul>
         </div>
     </BaseMap>
 </template>
@@ -402,47 +423,5 @@ onUnmounted(() => {
 .hex-legend-labels {
     display: flex;
     justify-content: space-between;
-}
-
-/* OL renders the popup inside .ol-overlays-container, which uses absolute positioning.
-   The popup is hidden when OL sets position to undefined (display: none via OL internals).
-   We just style its appearance here. */
-.map-popup {
-    /* --p-surface-N are palette primitives: surface-0 stays #ffffff in dark
-       mode too, so the popup was white with white inherited text. */
-    background: var(--p-content-background, #fff);
-    border: 1px solid var(--p-content-border-color, #cbd5e1);
-    color: var(--p-text-color, #212529);
-    border-radius: 4px;
-    padding: 0.4rem 0.6rem;
-    min-width: 160px;
-    max-width: 280px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-}
-
-.popup-close {
-    float: right;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 0.9rem;
-    padding: 0 0.2rem;
-    line-height: 1.4;
-}
-
-.popup-list {
-    list-style: none;
-    margin: 0.2rem 0 0;
-    padding: 0;
-}
-
-.popup-list li {
-    padding: 0.2rem 0;
-    font-size: 0.85rem;
-}
-
-.popup-gbif-id {
-    color: var(--p-text-muted-color);
-    font-size: 0.8rem;
 }
 </style>

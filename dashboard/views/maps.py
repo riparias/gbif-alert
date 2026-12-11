@@ -220,7 +220,14 @@ def _filtered_observations_subquery(params: dict) -> tuple[str, dict]:
     # obs and species, and the endpoints only read these. The species columns
     # are there for the MVT endpoint's `name` and `vernacular_name_<lang>`.
     columns = ", ".join(
-        ["obs.id", "obs.location", "obs.gbif_id", "obs.stable_id", "species.name"]
+        [
+            "obs.id",
+            "obs.location",
+            "obs.gbif_id",
+            "obs.stable_id",
+            "obs.date",
+            "species.name",
+        ]
         + [f"species.vernacular_name_{code}" for code in sorted(_SUPPORTED_LANG_CODES)]
     )
     sql = f"""
@@ -338,7 +345,7 @@ def mvt_tiles_observations(
     sql = readable_string(
         f"""
             WITH mvtgeom AS (
-                SELECT {distinct}ST_AsMVTGeom(observations.location, ST_TileEnvelope(%(zoom)s, %(x)s, %(y)s)), observations.gbif_id, observations.stable_id, observations.name AS scientific_name, observations.{vernacular_col} AS vernacular_name
+                SELECT {distinct}ST_AsMVTGeom(observations.location, ST_TileEnvelope(%(zoom)s, %(x)s, %(y)s)), observations.gbif_id, observations.stable_id, observations.name AS scientific_name, observations.{vernacular_col} AS vernacular_name, observations.date::text AS date
                 FROM ({filtered_sql}) AS observations
             )
             SELECT st_asmvt(mvtgeom.*) FROM mvtgeom;
