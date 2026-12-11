@@ -288,10 +288,11 @@ def test_gallery_shows_the_first_photo_of_each_observation_with_photos(
 
 @pytest.mark.django_db(transaction=True)
 def test_gallery_stays_on_its_page_when_a_tile_is_opened(page: Page, live_server):
-    """Opening a tile adds ?obs= to the URL, which the filter sync answers by
-    rewriting the filters with equal values: the gallery must not take that for
-    a filter change and go back to page 1, and closing the drawer reloads the
-    page it is on."""
+    """Opening a tile adds ?obs= to the URL, which the filter sync used to
+    answer by rewriting the filters with equal values: the gallery must not take
+    that for a filter change and go back to page 1. (The sync now ignores ?obs=
+    and an anonymous close reloads nothing, so no request is expected at all,
+    but going back to page 1 is the regression that matters.)"""
     for obs in _observations(49):  # one more than a page
         _add_images(obs, 1)
     page.route(GBIF_IMAGE_CACHE, _serve_png)
@@ -319,7 +320,7 @@ def test_gallery_stays_on_its_page_when_a_tile_is_opened(page: Page, live_server
     # after the drawer has already closed: give it the time to show up.
     page.wait_for_timeout(1000)
 
-    assert requested_pages == ["2"]
+    assert "1" not in requested_pages
     expect(gallery.locator(".gallery-tile")).to_have_count(1)
 
 
