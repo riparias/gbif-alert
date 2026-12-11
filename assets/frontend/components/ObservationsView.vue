@@ -30,6 +30,7 @@ import { useDisplayLabels } from "../composables/useDisplayLabels";
 import { useBreakpoint } from "../composables/useBreakpoint";
 import { useLatestRequest } from "../composables/useLatestRequest";
 import type { components } from "../types/api";
+import { DETAILS_DRAWER_WIDTH, type MapObservation } from "./mapObservation";
 import SpeciesName from "./SpeciesName.vue";
 import ObservationPhotoIcon from "./ObservationPhotoIcon.vue";
 import { storeToRefs } from "pinia";
@@ -70,6 +71,46 @@ const drawerStableId = computed(() => {
 function openObservation(stableId: string) {
     router.replace({ query: { ...route.query, obs: stableId } });
 }
+
+// The observations under the last map click. When there are several, the
+// drawer lists them so the user can switch between them; the list only shows
+// while the open observation is one of them (not after opening one from the
+// table, nor on a deep link). Kept out of the URL on purpose: a shared link
+// opens one observation.
+const mapSelection = ref<MapObservation[]>([]);
+
+const drawerSiblings = computed(() =>
+    mapSelection.value.length > 1 &&
+    mapSelection.value.some((o) => o.stableId === drawerStableId.value)
+        ? mapSelection.value
+        : [],
+);
+
+// A click on the map opens the newest observation under it straight away.
+// Only that one gets marked as seen: the others stay unseen until opened. A
+// click on an empty spot closes the drawer (see drawerModal for why the
+// drawer does not do it itself).
+function onMapSelect(observations: MapObservation[]) {
+    mapSelection.value = observations;
+    if (observations.length > 0) openObservation(observations[0].stableId);
+    else if (drawerStableId.value) closeDrawer();
+}
+
+// obs.date is a plain YYYY-MM-DD: format it in UTC so it never shifts a day.
+function formatDate(date: string): string {
+    return new Date(date).toLocaleDateString(locale.value, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+}
+
+// Non-modal over the map, so another point can be clicked while the drawer is
+// open. On a phone the drawer is full width, so there is nothing to click.
+// Non-modal also means not dismissable: PrimeVue would close the drawer on
+// that same click, racing the map's own query update for the next point.
+const drawerModal = computed(() => isMobile.value || activeResultsTab.value !== "map");
 
 function closeDrawer() {
     const q = { ...route.query };
@@ -351,7 +392,11 @@ onMounted(async () => {
             </TabList>
             <TabPanels>
                 <TabPanel value="map">
-                    <ObservationsMap v-if="visitedTabs.has('map')" />
+                    <ObservationsMap
+                        v-if="visitedTabs.has('map')"
+                        :selected-stable-id="drawerStableId"
+                        @select="onMapSelect"
+                    />
                 </TabPanel>
 
                 <TabPanel value="timeline">
@@ -578,9 +623,40 @@ onMounted(async () => {
     <Drawer
         :visible="drawerStableId !== null"
         position="right"
-        :style="{ width: isMobile ? '100vw' : 'min(45rem, 95vw)' }"
+        :modal="drawerModal"
+        :dismissable="drawerModal"
+        :style="{
+            width: isMobile
+                ? '100vw'
+                : `min(${DETAILS_DRAWER_WIDTH.maxRem}rem, ${DETAILS_DRAWER_WIDTH.maxVw}vw)`,
+        }"
         @update:visible="(v) => !v && closeDrawer()"
     >
+        <nav
+            v-if="drawerSiblings.length"
+            class="map-siblings"
+            :aria-label="t('message.observationsAtThisLocation', { count: drawerSiblings.length })"
+        >
+            <div class="map-siblings-title">
+                {{ t("message.observationsAtThisLocation", { count: drawerSiblings.length }) }}
+            </div>
+            <ul>
+                <li v-for="o in drawerSiblings" :key="o.stableId">
+                    <button
+                        type="button"
+                        :class="{ current: o.stableId === drawerStableId }"
+                        :aria-current="o.stableId === drawerStableId ? 'true' : undefined"
+                        @click="openObservation(o.stableId)"
+                    >
+                        <SpeciesName
+                            :scientific-name="o.scientificName"
+                            :vernacular-name="o.vernacularName"
+                        />
+                        <span class="map-siblings-date">{{ formatDate(o.date) }}</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
         <ObservationDetailPanel
             v-if="drawerStableId"
             :stable-id="drawerStableId"
@@ -608,6 +684,51 @@ onMounted(async () => {
 .gbif-link {
     color: var(--p-primary-color);
     font-size: 0.85rem;
+}
+.map-siblings {
+    margin-bottom: 1rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 6px;
+    padding: 0.5rem;
+}
+.map-siblings-title {
+    font-size: 0.8rem;
+    color: var(--p-text-muted-color);
+    padding: 0 0.25rem 0.25rem;
+}
+.map-siblings ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 12rem;
+    overflow-y: auto;
+}
+.map-siblings button {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.3rem 0.25rem;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--p-text-color);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+}
+.map-siblings button:hover {
+    background: var(--p-content-hover-background);
+}
+.map-siblings button.current {
+    background: var(--p-highlight-background);
+    color: var(--p-highlight-color);
+    font-weight: 600;
+}
+.map-siblings-date {
+    flex-shrink: 0;
+    color: var(--p-text-muted-color);
 }
 .empty-state {
     display: flex;

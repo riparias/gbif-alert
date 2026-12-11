@@ -580,3 +580,7 @@ expresses the ownership.
 **What:** superusers can start update_col_taxon_keys, populate_vernacular_names and populate_species_images from admin/commands/; they run on a new "admin" RQ queue (own rqworker-admin service) and their output is kept in job meta for 30 days.
 **Why:** operators without SSH access to production need to repair COL keys and fill species metadata themselves.
 **Rejected:** reusing the "default" queue (a long command would block "mark all as seen"); a CommandRun model (RQ registries suffice); exposing import_observations or --overwrite (site downtime / destroys curated names).
+## 2026-12-11 - Map click opens the details drawer directly
+**What:** the map popup is gone; a click opens the newest observation under it in a non-modal drawer that lists the others at that location (dates come from the point tiles); the map pans the point clear of the drawer and highlights it.
+**Why:** the popup was a two-click detour to the drawer and could not show the date (#429).
+**Rejected:** a sibling list in the URL (a shared link opens one observation); fetching sibling dates from the API (the tile already has them).

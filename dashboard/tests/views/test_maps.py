@@ -717,6 +717,22 @@ def test_tiles_features_type(maps_data, client):
         assert feature["geometry"]["type"] == "Point"
 
 
+def test_tiles_features_carry_date(maps_data, client):
+    """Each point carries its observation date as YYYY-MM-DD.
+
+    A click on the map lists the observations under it newest first, and
+    labels each with its date, straight from the tile: no extra API call.
+    """
+    response = client.get(
+        reverse(
+            _SINGLE_OBS_URL,
+            kwargs={"zoom": 10, "x": 526, "y": 345},
+        )
+    )
+    decoded_tile = mapbox_vector_tile.decode(response.content)
+    assert decoded_tile["default"]["features"][0]["properties"]["date"] == "2020-01-01"
+
+
 def test_tiles_no_filter(maps_data, client):
     # Case 1: A large view over Wallonia
     response = client.get(
