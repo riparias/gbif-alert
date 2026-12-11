@@ -36,6 +36,7 @@ import ObservationPhotoIcon from "./ObservationPhotoIcon.vue";
 import { storeToRefs } from "pinia";
 import { usePreferencesStore } from "../stores/preferences";
 import { useUserStore } from "../stores/user";
+import { getNavConfig } from "../utils/navConfig";
 
 type ObservationOut = components["schemas"]["ObservationOut"];
 
@@ -116,6 +117,9 @@ function closeDrawer() {
     const q = { ...route.query };
     delete q.obs;
     router.replace({ query: q });
+    // Anonymous visitors have no seen/unseen status, so nothing can have
+    // changed: skip the reloads (they count against the API rate limit).
+    if (!getNavConfig().user.isAuthenticated) return;
     // The drawer marks the observation as seen on open (via an explicit POST),
     // and can also mark it as unseen, so any close potentially changed status.
     // Notify watchers (table, sidebar counts, histogram, map, alert).

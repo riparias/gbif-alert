@@ -110,9 +110,17 @@ export function useFilterSync(isAuthenticated: boolean = true): void {
 
     // URL -> store: runs immediately on mount so the store is populated from the
     // URL before onMounted() fires (which triggers the first data load).
+    // The watch source ignores ?obs= (the drawer's param): reassigning the store
+    // on every drawer open would reload the list, histogram and map layers each
+    // time, which is enough to hit the anonymous API rate limit while browsing
+    // observations on the map.
     watch(
-        () => route.query,
-        (query) => {
+        () => {
+            const { obs: _obs, ...filters } = route.query;
+            return JSON.stringify(filters);
+        },
+        () => {
+            const query = route.query;
             const status = getString(query, "status");
             const verified = getString(query, "verifiedFilter");
             const areaMode = getString(query, "areaFilterMode");

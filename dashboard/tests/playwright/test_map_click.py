@@ -11,7 +11,7 @@ import mapbox_vector_tile
 import pytest
 from django.contrib.gis.geos import Point
 from django.utils import timezone
-from playwright.sync_api import Page, Route, expect
+from playwright.sync_api import Page, Request, Route, expect
 
 from dashboard.models import BasisOfRecord, DataImport, Dataset, Observation, Species
 
@@ -204,3 +204,51 @@ def test_an_observation_found_twice_by_the_map_is_listed_once(
 
     rows = page.locator(".p-drawer .map-siblings li")
     expect(rows).to_have_count(3)
+
+
+def _is_reload(url: str) -> bool:
+    """Whether a request reloads results rather than one observation's details."""
+    return (
+        "/api/v2/observations/?" in url
+        or "/api/v2/observations/histogram/" in url
+        or "/api/v2/spa/user-status/" in url
+        or ".mvt" in url
+    )
+
+
+@pytest.mark.django_db(transaction=True)
+def test_browsing_observations_on_the_map_does_not_reload_the_results(
+    page: Page, map_on_stacked_point
+):
+    """Opening, switching and closing observations fetches only their details.
+
+    Reported on the devel instance: clicking from point to point as an
+    anonymous visitor ended on "The results could not be loaded." Each open
+    changed ?obs=, which the filter sync took for a filter change and answered
+    by reloading the list, the histogram and the map tiles; each close then
+    reloaded them again for a seen/unseen status anonymous visitors do not
+    have. That burned through the 60 requests a minute an anonymous visitor
+    gets, and the 429 replaced the results with the error.
+    """
+    box = map_on_stacked_point
+    cx, cy = _centre(box)
+    _click_until_drawer_shows(page, cx, cy, "Species newest")
+    # Let the boot-time loads (and the pan's tile requests) finish first.
+    page.wait_for_load_state("networkidle")
+
+    requests: list[Request] = []
+
+    def record(request: Request) -> None:
+        requests.append(request)
+
+    page.on("request", record)
+
+    drawer = page.locator(".p-drawer")
+    drawer.locator(".map-siblings li").nth(1).locator("button").click()
+    expect(drawer.locator("h2")).to_contain_text("Species middle")
+    page.wait_for_timeout(SETTLE_MS)
+    page.mouse.click(box["x"] + 40, box["y"] + box["height"] - 60)
+    expect(drawer).to_have_count(0)
+    page.wait_for_load_state("networkidle")
+
+    assert [r.url for r in requests if _is_reload(r.url)] == []

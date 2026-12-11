@@ -11,7 +11,8 @@
   small popup (#429). When several observations share the location, the newest
   opens and the others are listed with their date. The map stays clickable
   while the details are open, and the selected observation is highlighted and
-  moved out from under them.
+  moved out from under them. Opening or closing details no longer reloads the
+  results, which could make them fail to load after a few clicks.
 
 # 2.14.0 (2026-12-02)
 
