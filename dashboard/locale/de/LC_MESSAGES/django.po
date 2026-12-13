@@ -1,0 +1,362 @@
+# German translation of GBIF Alert (dashboard app).
+# This file is distributed under the same license as the GBIF Alert package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GBIF Alert\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 16:44+0100\n"
+"PO-Revision-Date: 2026-12-13 17:00+0100\n"
+"Last-Translator: GBIF Alert Germany\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: dashboard/api_v2.py:610 dashboard/api_v2.py:655 dashboard/api_v2.py:689
+msgid "An area with this name already exists."
+msgstr "Ein Gebiet mit diesem Namen existiert bereits."
+
+#: dashboard/api_v2.py:724
+msgid "The area cannot be deleted because it has alerts associated with it."
+msgstr ""
+"Das Gebiet kann nicht gelöscht werden, weil es in Benachrichtigungen "
+"verwendet wird."
+
+#: dashboard/api_v2.py:1372
+msgid "At least one species must be selected"
+msgstr "Es muss mindestens eine Art ausgewählt werden"
+
+#: dashboard/api_v2.py:1377
+msgid "At least one area must be selected for the chosen area filter mode."
+msgstr ""
+"Für den gewählten Gebietsfilter muss mindestens ein Gebiet ausgewählt werden."
+
+#: dashboard/api_v2.py:1397
+msgid "One or more selected areas do not exist or are not available to you."
+msgstr ""
+"Mindestens eines der ausgewählten Gebiete existiert nicht oder steht Ihnen "
+"nicht zur Verfügung."
+
+#: dashboard/api_v2.py:1635
+msgid ""
+"A template can only reference public areas; this alert uses a private one."
+msgstr ""
+"Eine Vorlage kann nur öffentliche Gebiete verwenden; diese Benachrichtigung "
+"verwendet ein privates Gebiet."
+
+#: dashboard/api_v2.py:1659
+msgid "Invalid username or password."
+msgstr "Ungültiger Benutzername oder ungültiges Passwort."
+
+#: dashboard/api_v2.py:1721
+msgid "The old password is incorrect."
+msgstr "Das bisherige Passwort ist nicht korrekt."
+
+#: dashboard/api_v2.py:1729
+msgid "The two passwords do not match."
+msgstr "Die beiden Passwörter stimmen nicht überein."
+
+#: dashboard/api_v2.py:1803
+msgid "This email address is already in use."
+msgstr "Diese E-Mail-Adresse wird bereits verwendet."
+
+#: dashboard/forms.py:26
+msgid "First name"
+msgstr "Vorname"
+
+#: dashboard/forms.py:26 dashboard/forms.py:29
+msgid "Optional."
+msgstr "Optional."
+
+#: dashboard/forms.py:29
+msgid "Last name"
+msgstr "Nachname"
+
+#: dashboard/forms.py:32
+msgid "Email"
+msgstr "E-Mail"
+
+#: dashboard/forms.py:34
+msgid "Required. Enter a valid email address."
+msgstr "Pflichtfeld. Bitte geben Sie eine gültige E-Mail-Adresse ein."
+
+#: dashboard/forms.py:38
+msgid "Language"
+msgstr "Sprache"
+
+#: dashboard/forms.py:40
+msgid "This language will be used for emails."
+msgstr "In dieser Sprache erhalten Sie E-Mails."
+
+#: dashboard/models.py:1299
+msgid "species"
+msgstr "Arten"
+
+#: dashboard/models.py:1302
+msgid ""
+"To select multiple items, press and hold the Ctrl or Command key and click "
+"the items."
+msgstr ""
+"Um mehrere Einträge auszuwählen, halten Sie die Strg- bzw. Befehlstaste "
+"gedrückt und klicken Sie auf die Einträge."
+
+#: dashboard/models.py:1308
+msgid "datasets"
+msgstr "Datensätze"
+
+#: dashboard/models.py:1311
+msgid ""
+"Optional (no selection = notify me for all datasets). To select multiple "
+"items, press and hold the Ctrl or Command key and click the items."
+msgstr ""
+"Optional (keine Auswahl = Benachrichtigung für alle Datensätze). Um mehrere "
+"Einträge auszuwählen, halten Sie die Strg- bzw. Befehlstaste gedrückt und "
+"klicken Sie auf die Einträge."
+
+#: dashboard/models.py:1317
+msgid "basis of record"
+msgstr "Nachweisart"
+
+#: dashboard/models.py:1320
+msgid ""
+"Optional (no selection = notify me for all basis of records). To select "
+"multiple items, press and hold the Ctrl or Command key and click the items."
+msgstr ""
+"Optional (keine Auswahl = Benachrichtigung für alle Nachweisarten). Um "
+"mehrere Einträge auszuwählen, halten Sie die Strg- bzw. Befehlstaste gedrückt "
+"und klicken Sie auf die Einträge."
+
+#: dashboard/models.py:1327
+msgid "areas"
+msgstr "Gebiete"
+
+#: dashboard/models.py:1329
+msgid ""
+"Optional (no selection = notify me for all data in the system). To select "
+"multiple items, press and hold the Ctrl or Command key and click the items."
+msgstr ""
+"Optional (keine Auswahl = Benachrichtigung für alle Daten im System). Um "
+"mehrere Einträge auszuwählen, halten Sie die Strg- bzw. Befehlstaste gedrückt "
+"und klicken Sie auf die Einträge."
+
+#: dashboard/models.py:1466
+msgid "No emails"
+msgstr "Keine E-Mails"
+
+#: dashboard/models.py:1467
+msgid "Daily"
+msgstr "Täglich"
+
+#: dashboard/models.py:1468
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+#: dashboard/models.py:1469
+msgid "Monthly"
+msgstr "Monatlich"
+
+#: dashboard/models.py:1480
+msgid "name"
+msgstr "Name"
+
+#: dashboard/models.py:1487
+msgid "email notifications frequency"
+msgstr "Häufigkeit der E-Mail-Benachrichtigungen"
+
+#: dashboard/models.py:1681
+msgid "new observation(s) for your alert"
+msgstr "neue Beobachtung(en) für Ihre Benachrichtigung"
+
+#: dashboard/templates/dashboard/_eu_funding_acknowledgement.html:20
+msgid "Funded by the European Union"
+msgstr "Finanziert von der Europäischen Union"
+
+#: dashboard/templates/dashboard/_footer.html:10
+msgid "API"
+msgstr "API"
+
+#: dashboard/templates/dashboard/_footer.html:11
+msgid "Latest data import:"
+msgstr "Letzter Datenimport:"
+
+#: dashboard/templates/dashboard/_footer.html:12
+msgid ""
+"This site is powered by <a href=\"https://github.com/riparias/gbif-"
+"alert\">GBIF Alert</a> version"
+msgstr ""
+"Diese Website basiert auf <a href=\"https://github.com/riparias/gbif-"
+"alert\">GBIF Alert</a> Version"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:26
+#, python-format
+msgid "You have <b>%(unseen_count)s</b> new observation(s) for this alert."
+msgstr ""
+"Es gibt <b>%(unseen_count)s</b> neue Beobachtung(en) für diese "
+"Benachrichtigung."
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:28
+msgid "Sample of new observations"
+msgstr "Auswahl neuer Beobachtungen"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:33
+msgid "GBIF ID"
+msgstr "GBIF-ID"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:34
+msgid "Lat"
+msgstr "Breite"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:35
+msgid "Lon"
+msgstr "Länge"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:36
+msgid "Date"
+msgstr "Datum"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:37
+msgid "Species"
+msgstr "Art"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:38
+msgid "Dataset"
+msgstr "Datensatz"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:70
+#, python-format
+msgid ""
+"Don't hesitate to check it out on the <a "
+"href=\"%(site_base_url)s%(alert_path)s\">Alert page</a> for more "
+"observations and details."
+msgstr ""
+"Weitere Beobachtungen und Details finden Sie auf der <a "
+"href=\"%(site_base_url)s%(alert_path)s\">Seite der Benachrichtigung</a>."
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:72
+msgid "Alert details"
+msgstr "Details der Benachrichtigung"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:73
+msgctxt "species"
+msgid "all"
+msgstr "alle"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:74
+msgctxt "areas"
+msgid "all"
+msgstr "alle"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:75
+msgctxt "datasets"
+msgid "all"
+msgstr "alle"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:76
+msgctxt "basis of record"
+msgid "all"
+msgstr "alle"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:78
+msgid "Alert name:"
+msgstr "Name der Benachrichtigung:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:79
+msgid "Species:"
+msgstr "Arten:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:80
+msgid "Areas:"
+msgstr "Gebiete:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:81
+msgid "Datasets:"
+msgstr "Datensätze:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:82
+msgid "Basis of record:"
+msgstr "Nachweisart:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:84
+msgid "Email notifications frequency:"
+msgstr "Häufigkeit der E-Mail-Benachrichtigungen:"
+
+#: dashboard/templates/dashboard/emails/alert_notification.html:89
+#, python-format
+msgid "Thanks,<br/>The <a href=\"%(site_base_url)s\">%(site_name)s</a> team"
+msgstr ""
+"Mit freundlichen Grüßen<br/>Ihr Team von <a "
+"href=\"%(site_base_url)s\">%(site_name)s</a>"
+
+#: dashboard/templates/dashboard/password_reset.html:8
+#: dashboard/templates/dashboard/password_reset.html:14
+msgid "Forgot your password?"
+msgstr "Passwort vergessen?"
+
+#: dashboard/templates/dashboard/password_reset.html:15
+msgid ""
+"Enter your email address below, and we'll email instructions for setting a "
+"new one."
+msgstr ""
+"Geben Sie unten Ihre E-Mail-Adresse ein. Wir senden Ihnen eine Anleitung zum "
+"Festlegen eines neuen Passworts."
+
+#: dashboard/templates/dashboard/password_reset.html:21
+msgid "Send me instructions!"
+msgstr "Anleitung zusenden"
+
+#: dashboard/templates/dashboard/password_reset_complete.html:7
+#: dashboard/templates/dashboard/password_reset_complete.html:13
+msgid "Password reset complete"
+msgstr "Passwort zurückgesetzt"
+
+#: dashboard/templates/dashboard/password_reset_complete.html:16
+#, python-format
+msgid ""
+"\n"
+"                Your new password has been set. You can now <a "
+"href=\"%(signin_url)s\">sign in</a>.\n"
+"            "
+msgstr ""
+"\n"
+"                Ihr neues Passwort wurde gespeichert. Sie können sich jetzt "
+"<a href=\"%(signin_url)s\">anmelden</a>.\n"
+"            "
+
+#: dashboard/templates/dashboard/password_reset_confirm.html:8
+msgid "Reset your password"
+msgstr "Passwort zurücksetzen"
+
+#: dashboard/templates/dashboard/password_reset_confirm.html:15
+msgid "Set a new password!"
+msgstr "Neues Passwort festlegen"
+
+#: dashboard/templates/dashboard/password_reset_confirm.html:20
+msgid "Change my password"
+msgstr "Passwort ändern"
+
+#: dashboard/templates/dashboard/password_reset_confirm.html:25
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"Der Link zum Zurücksetzen des Passworts ist ungültig, möglicherweise weil er "
+"bereits verwendet wurde. Bitte fordern Sie einen neuen Link an."
+
+#: dashboard/templates/dashboard/password_reset_done.html:8
+msgid "Instructions sent"
+msgstr "Anleitung versendet"
+
+#: dashboard/templates/dashboard/password_reset_done.html:14
+msgid "Check your inbox."
+msgstr "Bitte prüfen Sie Ihr Postfach."
+
+#: dashboard/templates/dashboard/password_reset_done.html:16
+msgid ""
+"We've emailed you instructions for setting your password. You should receive "
+"the email shortly!"
+msgstr ""
+"Wir haben Ihnen eine Anleitung zum Festlegen Ihres Passworts per E-Mail "
+"gesendet. Sie sollte in Kürze bei Ihnen eintreffen."

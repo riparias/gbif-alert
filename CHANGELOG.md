@@ -1,5 +1,10 @@
 # Unreleased
 
+- German (`de`) is now one of the languages an instance can offer: add it to
+  `ENABLED_LANGUAGES`. The interface, account pages and notification email
+  are translated, in the formal register ("Sie") used by public authorities.
+  `populate_vernacular_names` also fills German species names. No German EU
+  emblem is shipped yet: a German instance showing it gets the English one.
 - When `import_observations` refuses to run because of retired or missing COL
   XR keys, the admin email is now a readable list of species (without a
   traceback) showing which keys `update_col_taxon_keys` will repair and which
