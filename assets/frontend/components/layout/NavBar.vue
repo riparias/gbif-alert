@@ -160,6 +160,34 @@ function shortLanguageCode(value: string | null | undefined): string {
     return (value ?? config.currentLanguage).split("-")[0].toUpperCase();
 }
 
+// Django's native language names are lowercase for some languages
+// ("français", "español"); capitalize them for the overlay.
+function capitalizeLanguageName(name: string): string {
+    return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+}
+
+// PrimeVue checks whether the overlay fits against window.innerWidth, which
+// includes the vertical scrollbar. With little room right of the selector (the
+// icon-only user button) the list then reached under the scrollbar and gave the
+// page a horizontal scrollbar. The selector ends the navbar, so the list is
+// always aligned with its right edge. Runs right after PrimeVue's own onEnter
+// (Vue chains the pt hook), before the first frame is painted.
+const languageSelectPt = {
+    transition: {
+        onEnter: (el: Element) => alignLanguageOverlay(el as HTMLElement),
+    },
+};
+
+const languageSelect = ref<{ $el: HTMLElement } | null>(null);
+
+function alignLanguageOverlay(overlay: HTMLElement): void {
+    const trigger = languageSelect.value?.$el;
+    if (!trigger || getComputedStyle(overlay).direction === "rtl") return;
+    const right = trigger.getBoundingClientRect().right;
+    const left = Math.max(0, right - overlay.offsetWidth) + window.scrollX;
+    overlay.style.insetInlineStart = `${left}px`;
+}
+
 function changeLanguage(event: { value: string }) {
     // POST to Django's set_language view, matching the behaviour of the old
     // Bootstrap form in _language_selector.html.
@@ -321,16 +349,23 @@ watch(
                     <!-- Language selector: only shown when more than one language is enabled.
                          Collapsed it is just a globe + the language code, to keep the navbar
                          narrow; the overlay is widened (see .gbif-lang-overlay) so the full
-                         native names still fit. -->
+                         native names still fit. The trigger is borderless so it reads as part
+                         of the navbar rather than a form field; the options come from
+                         ENABLED_LANGUAGES, and the overlay scrolls past scroll-height, so any
+                         number of languages fits. -->
                     <Select
                         v-if="config.enabledLanguages.length > 1"
+                        ref="languageSelect"
                         v-model="selectedLanguage"
                         :options="config.enabledLanguages"
                         option-label="nameLocal"
                         option-value="code"
                         size="small"
+                        checkmark
+                        scroll-height="20rem"
                         class="gbif-lang-select"
                         overlay-class="gbif-lang-overlay"
+                        :pt="languageSelectPt"
                         :aria-label="t('message.navLanguage')"
                         @change="changeLanguage"
                     >
@@ -338,6 +373,16 @@ watch(
                             <span class="gbif-lang-value">
                                 <i class="pi pi-globe" />
                                 {{ shortLanguageCode(value) }}
+                            </span>
+                        </template>
+                        <template #option="{ option }">
+                            <span class="gbif-lang-option" :lang="option.code">
+                                <span class="gbif-lang-option-name">
+                                    {{ capitalizeLanguageName(option.nameLocal) }}
+                                </span>
+                                <span class="gbif-lang-option-code">
+                                    {{ shortLanguageCode(option.code) }}
+                                </span>
                             </span>
                         </template>
                     </Select>
@@ -615,14 +660,47 @@ watch(
     width: auto;
 }
 
+/* Borderless trigger: white text straight on the navbar, like the icon-only
+ * user button next to it, instead of a white form field. It only gains a
+ * faint background on hover, focus and while open. */
+:deep(.gbif-lang-select.p-select) {
+    background: transparent;
+    border-color: transparent;
+    border-radius: 999px;
+    box-shadow: none;
+    transition: background-color 0.15s ease;
+}
+
+:deep(.gbif-lang-select.p-select:not(.p-disabled):hover),
+:deep(.gbif-lang-select.p-select.p-select-open) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: transparent;
+}
+
+:deep(.gbif-lang-select.p-select.p-focus) {
+    border-color: transparent;
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 1px;
+}
+
 /* Trim PrimeVue's default trigger padding: sized for a full word, it leaves a
  * lot of air around a two-letter code. */
 :deep(.gbif-lang-select .p-select-label) {
-    padding: 0.25rem 0.4rem;
+    padding: 0.3rem 0 0.3rem 0.55rem;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
 }
 
 :deep(.gbif-lang-select .p-select-dropdown) {
     width: 1.5rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+:deep(.gbif-lang-select .p-select-dropdown .p-icon) {
+    width: 0.7rem;
+    height: 0.7rem;
 }
 
 .gbif-lang-value {
@@ -630,6 +708,26 @@ watch(
     align-items: center;
     gap: 0.35rem;
     white-space: nowrap;
+}
+
+/* Options: native name, with the code muted on the right. PrimeVue's
+ * checkmark marks the current language. The overlay is teleported to <body>,
+ * but slot content keeps this component's scope id, so these rules reach it. */
+.gbif-lang-option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.gbif-lang-option-name {
+    flex: 1;
+}
+
+.gbif-lang-option-code {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--p-text-muted-color);
 }
 
 .gbif-species-name-toggle {

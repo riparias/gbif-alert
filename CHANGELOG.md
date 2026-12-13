@@ -1,5 +1,11 @@
 # Unreleased
 
+- The navbar language selector is lighter: still a globe and the language code,
+  but drawn straight on the navbar instead of in a white box. Its list ticks the
+  current language and shows each language's code next to its name, and
+  scrolls when an instance enables many languages.
+- Opening the language list no longer gives the page a horizontal scrollbar on
+  browsers with classic scrollbars when logged in.
 - When `import_observations` refuses to run because of retired or missing COL
   XR keys, the admin email is now a readable list of species (without a
   traceback) showing which keys `update_col_taxon_keys` will repair and which
