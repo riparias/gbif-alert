@@ -32147,7 +32147,7 @@
   },
   {
     "key": "True",
-    "verified": false
+    "verified": true
   },
   {
     "key": "none",
@@ -32155,27 +32155,27 @@
   },
   {
     "key": "sightingVerified",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Valid--known",
-    "verified": false
+    "verified": true
   },
   {
     "key": "The name of the record determined by comparison with other named plants",
-    "verified": false
+    "verified": true
   },
   {
     "key": "https://orcid.org/0009-0008-4495-4814",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0000-0003-3997-6783|0000-0002-2460-6301|0000-0001-9535-2823|0000-0002-2082-0415",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Nombre del registro verificado por un taxónomo especialista",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Nombre del registro requiere verificación de una autoridad taxonómica",
@@ -32187,7 +32187,7 @@
   },
   {
     "key": "已鑑定",
-    "verified": false
+    "verified": true
   },
   {
     "key": "uncertain",
@@ -32399,7 +32399,7 @@
   },
   {
     "key": "1.0%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "EDITED",
@@ -32423,7 +32423,7 @@
   },
   {
     "key": "0.9883899756859857%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Error--typo",
@@ -32467,7 +32467,7 @@
   },
   {
     "key": "Nombre del registro verificado por curador de colección y validado por taxónomo especialista",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.897602695129229%",
@@ -32475,19 +32475,19 @@
   },
   {
     "key": "0.999999992257881%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9956594244237319%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999998973856473%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998039088101921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "2 - El nombre del registro fue determinado por un taxónomo usando material de una colección (del vocabulario HISPID/ABCD)",
@@ -32507,7 +32507,7 @@
   },
   {
     "key": "0.9999979987286909%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "1 - El nombre del registro se determinó por medio de comparación contra otro ejemplar (del vocabulario HISPID/ABCD)",
@@ -32515,7 +32515,7 @@
   },
   {
     "key": "0.9999992906764871%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.946101099423998%",
@@ -32523,7 +32523,7 @@
   },
   {
     "key": "0.9999990809557846%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Monika Orler/29.09.2022",
@@ -32535,7 +32535,7 @@
   },
   {
     "key": "0.999999997197188%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.908354437782866%",
@@ -32551,15 +32551,15 @@
   },
   {
     "key": "0.9999947156819341%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999858%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9517798639356437%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.742950769942014%",
@@ -32571,7 +32571,7 @@
   },
   {
     "key": "0.999999245497429%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Scorpaeniformes",
@@ -32579,7 +32579,7 @@
   },
   {
     "key": "0.9946645007552822%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.8517767703071449%",
@@ -32587,15 +32587,15 @@
   },
   {
     "key": "0.954438119492753%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9869810762417741%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.991117786272108%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.8792060858631509%",
@@ -32611,7 +32611,7 @@
   },
   {
     "key": "0.9535141830556725%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "No verificable.",
@@ -32639,11 +32639,11 @@
   },
   {
     "key": "0.9995754762305731%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999996288992583%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.7011881765248537%",
@@ -32655,23 +32655,23 @@
   },
   {
     "key": "0.9880490213504702%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9979553480444846%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999994401779109%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.970641681793147%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999479542847629%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.8740690294230642%",
@@ -32679,15 +32679,15 @@
   },
   {
     "key": "0.9965693585618158%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999739803061841%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Valid--likely",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.706991369862133%",
@@ -32699,11 +32699,11 @@
   },
   {
     "key": "0.9763072271357036%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999985715430839%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Unverified",
@@ -32715,15 +32715,15 @@
   },
   {
     "key": "0.97556972661478%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999095062170871%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999964223574691%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "89",
@@ -32735,7 +32735,7 @@
   },
   {
     "key": "Monika Orler/23.09.2022",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9305380068864391%",
@@ -32743,15 +32743,15 @@
   },
   {
     "key": "0.95517886503023%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999505181466394%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999984724504078%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.721447378671305%",
@@ -32771,27 +32771,27 @@
   },
   {
     "key": "0.975902000398713%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.983941348837752%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.992427808349005%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996324853274371%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9971210866566741%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996571608160196%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Monika Orler/28.09.2022",
@@ -32803,19 +32803,19 @@
   },
   {
     "key": "0.999907545456703%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999982641520129%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999390061342%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999999860975%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.848241243310298%",
@@ -32827,19 +32827,19 @@
   },
   {
     "key": "0.9785570165938671%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.981960658010659%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997081754148253%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999923248454315%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "El nombre del registro no ha sido revisado por ninguna autoridad (0)",
@@ -32867,19 +32867,19 @@
   },
   {
     "key": "0.9810244196945191%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9900409993872992%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.994704319281583%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999008606693209%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.709269612231574%",
@@ -32903,31 +32903,31 @@
   },
   {
     "key": "0.9552203806948221%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.980788314671548%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9952271456365308%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996341959699004%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999942796102917%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999996365206791%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999910659%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.7218443532679214%",
@@ -32951,39 +32951,39 @@
   },
   {
     "key": "0.991950828131543%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.993822630980414%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999952949111234%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999811614861148%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999991894361564%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999870845722%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999991852024%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999996540067%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999975915709%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "confirmada ID",
@@ -33015,23 +33015,23 @@
   },
   {
     "key": "0.9999987270735191%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999648264206%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999981986759%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999991509091%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999961915%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Clupeiformes",
@@ -33059,31 +33059,31 @@
   },
   {
     "key": "0.981156408127738%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996625597420491%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998034289344159%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999593763615819%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999980160620641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999996345495601%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999999994%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "98",
@@ -33119,27 +33119,27 @@
   },
   {
     "key": "0.9846880899908375%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.995774843835869%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9994421229587774%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999871981343665%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999895234779236%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999999937793%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.7194631292633571%",
@@ -33171,55 +33171,55 @@
   },
   {
     "key": "0.968109483393815%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9907089426908431%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.994724627826702%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997713609187475%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9978126397233179%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9981505849504492%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999105543586192%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997395900097451%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999805257435261%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999995161796121%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999998796268629%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999896505051%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999456869%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.7234799567831747%",
@@ -33267,23 +33267,23 @@
   },
   {
     "key": "0.9962738534159119%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996705298009837%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999995572311903%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999874784%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999996491%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Valid--confirmed",
@@ -33303,79 +33303,79 @@
   },
   {
     "key": "0.950137721391343%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9707041497768466%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9782037907095559%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.990008441715471%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99524311560414%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9954542702404879%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9962536557000979%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996839000228456%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9975734542718595%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998648583737586%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999217416611481%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999908612810212%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999978536291447%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999971064845601%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999972004746841%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999997765008171%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999998881754266%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999998595912%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999999417%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.7118381886731151%",
@@ -33415,63 +33415,63 @@
   },
   {
     "key": "0.9610401164594436%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9653906010855459%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9821518008351429%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9849386608171341%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.989485537342406%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9916668003286401%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.992221379520168%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997621145298681%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998559815515774%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995414124568155%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999972826194115%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999959683694%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999978928729%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999926462979%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999947929%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.70186044170607%",
@@ -33515,107 +33515,107 @@
   },
   {
     "key": "0.9525795792199439%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9540165758772879%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9653685287450272%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.974601551713609%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9780108026183459%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9803956726493782%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9879812795187219%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.993627273028284%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.994471306826892%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998942701200918%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995272846394201%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997122997561629%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999097409734391%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999926564204109%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999982472415891%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999998548317792%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999311145581%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999753340421%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999985459024%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999999488518%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999967829559%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999998661863%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999994900577%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999998819609%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999999997419%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999872%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Requiere verificación de especialista",
@@ -33659,91 +33659,91 @@
   },
   {
     "key": "0.9533746760398054%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.959509800664269%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9622449170237242%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9639274567591809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9730829892456428%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9872682269210914%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9924215597713111%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.995255451526432%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9959875392497071%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997272265279399%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9986906464790809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9990495898078597%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9991904655404531%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997099066396409%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999743238829104%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998251938913163%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999311033693191%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999884874503921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999964918942085%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999509063877%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999824082802%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999919383851%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Atheriniformes",
@@ -33791,95 +33791,95 @@
   },
   {
     "key": "0.953785207638542%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9714921783938879%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9717737069196171%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9735193161935426%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9772452206109691%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9848086914978571%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9880642853921809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9932579146469773%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9956027915409866%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9968282186636891%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996961915937356%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9973411136398649%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9974336195757949%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998763525722354%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9992598910304827%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998799297863721%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999978321530229%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999879269759508%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999992581716519%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999997814609829%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999446984036%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999368235%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999999984%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "complex",
@@ -33951,147 +33951,147 @@
   },
   {
     "key": "0.9602175020693159%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9604333643804941%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9674973777585449%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9694558969406737%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.972785174531037%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.973143744652621%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9791520739459771%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.984051237544545%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9874122559923516%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9882960259608966%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.992191242449641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9955784203345379%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99789656649197%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9984209013130699%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9987129477225241%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99892896936962%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9990611688428817%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999117677240471%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9991535348399578%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999497347486089%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999621000246792%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997461120270971%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998551478705341%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999091219084141%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999974269975599%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999796382576421%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99998074692095%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999981960355998%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999965204337679%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999967736736609%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999997490067638%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999997968012828%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999998922025229%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999625494389%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999946555892%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999781%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Monika Orler/12.09.2022",
@@ -34175,179 +34175,179 @@
   },
   {
     "key": "0.956509787563104%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.958587365055653%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9626808523138581%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9730708079023801%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9734334145858459%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9763256926306499%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.982869544230316%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.98496163410235%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9853994647266837%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.985850928184932%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9859500241432342%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9884295802916673%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9884808194446757%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.989166736400538%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.989280832402792%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9907284499066031%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.993079356460021%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9943521137649509%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996085440574956%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9971515575207671%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99740911901262%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997681847789188%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9990628590016856%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9993651293632031%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995927173707527%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998007736898179%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999808489416202%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999913540485011%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999147384918431%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999981446485064%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999996009346254%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999969185721154%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999993636881991%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999998715437891%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999925835128%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999944315379%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999517122952%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999973934146%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999974174356%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999966560049%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999997860838%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999991177779%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999879%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999979%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "endémique et type",
@@ -34431,179 +34431,179 @@
   },
   {
     "key": "0.954329236628343%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.955766214734274%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9586865765776921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9590789783034401%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.964223326781293%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.967437127814572%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9731215841974685%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.976587095946244%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.97741665688769%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.979978241663644%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9809306123797444%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.981869404606812%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9846137431600172%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9854857643130172%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.985796038292681%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.991366818654203%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.992263466120233%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.993574809009044%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9958504361914147%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996374539553506%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996648815769403%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9967374831086171%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997197969207746%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997288863969243%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998615090475907%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999362280891249%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995069419634759%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999525234563614%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995764503836809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996618298256026%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996957756928808%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997003456448961%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999764685431688%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999960590690731%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999971707242923%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999904907840942%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999995032681521%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999997708737527%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999995568185129%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999706372141%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999996737641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999992095%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999716%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999999999999%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Beloniformes",
@@ -34747,187 +34747,187 @@
   },
   {
     "key": "0.955165340692594%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9574131965929821%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.960742026652337%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9770434742949531%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.978282279068922%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9816497232370386%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.98802322841975%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9928610335225309%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9928999174240971%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996637397694795%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996976558089382%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997660302853554%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997828970583486%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998274576458886%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9987549169147371%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999111197898645%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999295159023473%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9994967352490559%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999600806684008%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996769997073419%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999703096498895%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999011976489824%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999337406281794%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999955482751986%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999714753401965%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999977261581057%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999978619900106%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999871850250329%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999988379512458%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999988948712047%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999923054014801%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999993149536197%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999963012296196%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999975604587901%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999990608486518%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999130325307%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999993146461948%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999497360198%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999955013702%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999996712482301%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999889018908%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999998963725171%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999649539809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999982727213%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999776159%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999999996%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "97",
@@ -35035,315 +35035,315 @@
   },
   {
     "key": "0.9500677859041969%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.963440381932038%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.965943250688004%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9660061047931859%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.968250023785615%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.969546573101952%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.973271334113419%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.974997304708155%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9763321950564054%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9767983912479591%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.978267076100114%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9799516135231809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.981373921670833%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.982482386380182%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.984741862293521%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.985903026710404%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.988887046825017%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9889021424784928%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.990217426097821%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9906651611327149%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9924178087969994%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9924491471738329%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.993663820912247%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9949375320672453%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996768765142217%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997544212612372%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9976776274981421%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9980233940529883%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9981597656860791%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998491412909624%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9986706318006461%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998701224673984%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9987107256625991%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9990977857713901%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999570385431249%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9995978369247008%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996245044714175%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996889667787823%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99972225565256%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999728079030644%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998680824885807%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999105198542593%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999969942559357%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999699725861079%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999795700469641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999857373004403%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999858562764041%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999874757162259%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999876551316594%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999988210205155%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999884870038441%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999906148850221%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999995120524856%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99999643851182%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999997124028129%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999972538879021%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999997920321511%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999984535085981%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999986732701%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999210132006%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999993024360201%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999458309641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999689364782%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999185736491%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999326108341%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999695499759%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999709526421%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999989894962%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999996367876%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999997060896%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999998716283%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999827465%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999998350954%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999998510418%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999999962006%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999931362%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999469%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999999574%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "100% a familia | 100% a género | 100% a especie",
@@ -35571,323 +35571,323 @@
   },
   {
     "key": "0.9522165418658921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9543981412289091%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9572816958566991%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.958498602084918%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9691388279150541%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9747919694876659%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9754068585503809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9764773319274008%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9777395201023761%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9792086597671713%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9806376799274741%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9817098870971537%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9899521293063921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.991493263865918%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9921903068291409%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99283850209868%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9940837173392477%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.994998240071716%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.995099116512984%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9954516847396809%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9960593918171691%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9962376631507951%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.996243071955394%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9965490096638057%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9968427462691879%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.997095479027131%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9974355660002819%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9976414570642491%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998708768817595%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9987425481776221%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998745688641957%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.998909479604014%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99907618635684%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999129361543044%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9992144980130551%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9992186850333679%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9992688357225921%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999437845888496%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9996208218496371%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999648042482119%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999658142198379%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999678652269854%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997044855444759%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.99973320074089%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9997390249010929%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999827586707136%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998288586197621%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9998795870288171%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999887622912537%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999917916789573%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999924614446878%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999929317015659%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999945489249584%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999954022620852%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999637943873209%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999976676734629%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999985103894141%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999867370478441%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999877265964341%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999989253814467%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999994416473998%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999963879855791%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999998095582653%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999998340300442%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999986366493081%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999993196982204%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999995116039448%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999995397377479%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999998926194641%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999924996173%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999466762769%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999889846%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999892586972%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999995946548%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999977396969%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.999999997854103%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999989783248%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999991151801%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999996940687%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "0.9999999999997726%",
-    "verified": false
+    "verified": true
   },
   {
     "key": "Amiiformes",
