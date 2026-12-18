@@ -376,3 +376,47 @@ def test_navbar_language_selector_shows_only_a_code_until_opened(
     assert options.count() >= 2
     for label in options.all_inner_texts():
         assert len(label.strip()) > 2, f"overlay shows a collapsed label: {label!r}"
+
+
+@pytest.mark.django_db(transaction=True)
+def test_navbar_language_overlay_adds_no_horizontal_scrollbar(playwright, live_server):
+    """Opening the language list must not make the page scroll sideways.
+
+    PrimeVue checks whether the overlay fits against window.innerWidth, which
+    includes a classic (non-overlay) vertical scrollbar. Next to the narrow,
+    icon-only user button the list then reached under the scrollbar and the page
+    got a horizontal scrollbar. The default test browser hides scrollbars
+    (--hide-scrollbars), which hides the bug, so this test launches its own
+    browser with real ones and forces a vertical scrollbar.
+    """
+    User = get_user_model()
+    User.objects.create_user(username="testuser", password="testpass123")
+
+    browser = playwright.chromium.launch(ignore_default_args=["--hide-scrollbars"])
+    try:
+        page = browser.new_page(viewport={"width": 1280, "height": 720})
+        login(page, live_server.url, "testuser", "testpass123")
+        page.goto(live_server.url + "/")
+        page.add_style_tag(content="html { overflow-y: scroll; }")
+        assert page.evaluate(
+            "innerWidth > document.documentElement.clientWidth"
+        ), "the page has no vertical scrollbar, so the test proves nothing"
+
+        page.get_by_role("combobox", name="Language").click()
+        expect(page.get_by_role("option").first).to_be_visible()
+
+        overflow = page.evaluate(
+            """() => {
+                const de = document.documentElement;
+                const list = document.querySelector('.gbif-lang-overlay');
+                return {
+                    clientWidth: de.clientWidth,
+                    scrollWidth: de.scrollWidth,
+                    listRight: list.getBoundingClientRect().right,
+                };
+            }"""
+        )
+        assert overflow["listRight"] <= overflow["clientWidth"], overflow
+        assert overflow["scrollWidth"] <= overflow["clientWidth"], overflow
+    finally:
+        browser.close()

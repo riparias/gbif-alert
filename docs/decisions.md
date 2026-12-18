@@ -584,3 +584,8 @@ expresses the ownership.
 **What:** the map popup is gone; a click opens the newest observation under it in a non-modal drawer that lists the others at that location (dates come from the point tiles); the map pans the point clear of the drawer and highlights it.
 **Why:** the popup was a two-click detour to the drawer and could not show the date (#429).
 **Rejected:** a sibling list in the URL (a shared link opens one observation); fetching sibling dates from the API (the tile already has them).
+
+## 2026-12-13 - Borderless navbar language selector
+**What:** the language `Select` keeps its globe + code trigger and its native-name overlay, but the trigger is transparent with white text (a faint pill on hover/focus/open); the overlay ticks the current language (PrimeVue `checkmark`), shows the code and scrolls past 20rem.
+**Why:** the white form field was the only boxed control on the navbar and drew the eye; with more languages the list needs to stay usable.
+**Rejected:** a popup `Menu` like the user menu (loses the combobox semantics and the selected-value model the navbar test relies on); a flag per language (flags are countries, not languages).
