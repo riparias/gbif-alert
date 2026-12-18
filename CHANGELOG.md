@@ -1,4 +1,4 @@
-# Unreleased
+# 2.15.0 (2026-12-18)
 
 - When `import_observations` refuses to run because of retired or missing COL
   XR keys, the admin email is now a readable list of species (without a
@@ -6,7 +6,16 @@
   need a manual edit.
 - Superusers can run `update_col_taxon_keys`, `populate_vernacular_names` and
   `populate_species_images` from the admin, with live output, without shell
-  access. Docker deployments need the new `rqworker-admin` service.
+  access.
+- **Upgrade (operator action required): this release needs the new compose
+  file.** Bumping `GBIF_ALERT_TAG` is not enough: the commands above run on a
+  new `rqworker-admin` service, and without it they stay queued and never
+  start (the rest of the app is unaffected). Docker Compose: re-download
+  `docker-compose.yml` from the `v2.15.0` tag (see INSTALL.md "Initial
+  deploy"), or copy the `rqworker-admin` service into your own file, then run
+  `docker compose up -d`. Dokploy: redeploy so that the updated
+  `docker-compose.dokploy.yml` is read from the repository. Manual deploys:
+  start a second worker with `python manage.py rqworker admin`.
 - Clicking an observation on the map opens its details directly, instead of a
   small popup (#429). When several observations share the location, the newest
   opens and the others are listed with their date. The map stays clickable

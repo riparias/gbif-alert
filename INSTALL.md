@@ -58,10 +58,10 @@ The Docker Compose stack is production-only. For local development, use the manu
    mkdir gbif-alert-deploy && cd gbif-alert-deploy
    ```
 
-2. Download the two artefacts from the release tag (replace `v2.11.0` with the version you want; see the [releases](https://github.com/riparias/gbif-alert/releases)):
+2. Download the two artefacts from the release tag (replace `v2.15.0` with the version you want; see the [releases](https://github.com/riparias/gbif-alert/releases)):
    ```
-   curl -O https://raw.githubusercontent.com/riparias/gbif-alert/v2.11.0/docker-compose.yml
-   curl -O https://raw.githubusercontent.com/riparias/gbif-alert/v2.11.0/.env.example
+   curl -O https://raw.githubusercontent.com/riparias/gbif-alert/v2.15.0/docker-compose.yml
+   curl -O https://raw.githubusercontent.com/riparias/gbif-alert/v2.15.0/.env.example
    ```
 
 3. Copy the env template and edit:
