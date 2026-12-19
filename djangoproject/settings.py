@@ -574,6 +574,7 @@ LANGUAGES = [
     ("nl", _("Dutch")),
     ("nb", _("Norwegian Bokmal")),
     ("pt", _("Portuguese")),
+    ("de", _("German")),
 ]
 
 TIME_ZONE = os.environ.get("TIME_ZONE", "Europe/Brussels")

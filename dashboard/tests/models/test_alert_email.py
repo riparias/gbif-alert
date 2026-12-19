@@ -215,13 +215,13 @@ def test_send_notification_email_without_translation_is_sent_in_english(
     English. A language can be added to the site before every text is
     translated; that must not stop its users' alert emails (with one template
     file per language, a missing file made every send fail)."""
-    # German must be a site language, or the user's language falls back to an
+    # Japanese must be a site language, or the user's language falls back to an
     # enabled one before the missing translation is ever reached.
-    settings.LANGUAGES = [*settings.LANGUAGES, ("de", "German")]
-    enabled_languages("en", "de")
+    settings.LANGUAGES = [*settings.LANGUAGES, ("ja", "Japanese")]
+    enabled_languages("en", "ja")
     email_data["make_unseen"](1)
     user = email_data["user"]
-    user.language = "de"  # no catalog and no template for German
+    user.language = "ja"  # no catalog and no template for Japanese
     user.save()
 
     assert email_data["alert"].send_notification_email() is True

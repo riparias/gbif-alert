@@ -25,6 +25,7 @@ LANGUAGE_CODES = {
     "fr": ("fra",),
     "nl": ("nld",),
     "nb": ("nob", "nor"),
+    "de": ("deu", "ger"),
     "pt": ("por",),
 }
 

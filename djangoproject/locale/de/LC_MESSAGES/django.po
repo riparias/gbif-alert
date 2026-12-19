@@ -1,0 +1,40 @@
+# German translation of GBIF Alert (project-level strings).
+# This file is distributed under the same license as the GBIF Alert package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GBIF Alert\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 16:44+0100\n"
+"PO-Revision-Date: 2026-12-13 17:00+0100\n"
+"Last-Translator: GBIF Alert Germany\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: djangoproject/settings.py:572
+msgid "English"
+msgstr "Englisch"
+
+#: djangoproject/settings.py:573
+msgid "French"
+msgstr "Französisch"
+
+#: djangoproject/settings.py:574
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: djangoproject/settings.py:575
+msgid "Norwegian Bokmal"
+msgstr "Norwegisch (Bokmål)"
+
+#: djangoproject/settings.py:576
+msgid "Portuguese"
+msgstr "Portugiesisch"
+
+#: djangoproject/settings.py:577
+msgid "German"
+msgstr "Deutsch"

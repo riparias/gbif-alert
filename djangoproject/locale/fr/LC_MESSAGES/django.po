@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 13:20+0100\n"
+"POT-Creation-Date: 2026-12-13 17:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,22 +18,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: djangoproject/settings.py:566
+#: djangoproject/settings.py:572
 msgid "English"
 msgstr ""
 
-#: djangoproject/settings.py:567
+#: djangoproject/settings.py:573
 msgid "French"
 msgstr ""
 
-#: djangoproject/settings.py:568
+#: djangoproject/settings.py:574
 msgid "Dutch"
 msgstr ""
 
-#: djangoproject/settings.py:569
+#: djangoproject/settings.py:575
 msgid "Norwegian Bokmal"
 msgstr "Norvégien bokmål"
 
-#: djangoproject/settings.py:570
+#: djangoproject/settings.py:576
 msgid "Portuguese"
 msgstr "Portugais"
+
+#: djangoproject/settings.py:577
+msgid "German"
+msgstr "Allemand"

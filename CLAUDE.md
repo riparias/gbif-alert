@@ -120,7 +120,7 @@ Observations are identified across imports by `stable_id` - a SHA1 hash of `occu
 `ObservationUnseen` records track which observations each user hasn't seen. An observation is "unseen" if it matches a user's alert AND is newer than their notification delay setting. The `migrate_unseen_observations()` function updates these during import.
 
 ### Internationalization
-- Backend/templates: Standard Django i18n (`gettext`, `trans` template tag). Supported locales: English, French, Dutch.
+- Backend/templates: Standard Django i18n (`gettext`, `trans` template tag). Supported locales: English, French, Dutch, Norwegian Bokmal, European Portuguese, German.
 - Vue components: `vue-i18n` with translations in `assets/frontend/translations.ts` (keep keys alphabetically sorted)
 - Database content: Translated via `django-modeltranslation` in Django Admin
 

@@ -584,3 +584,8 @@ expresses the ownership.
 **What:** the map popup is gone; a click opens the newest observation under it in a non-modal drawer that lists the others at that location (dates come from the point tiles); the map pans the point clear of the drawer and highlights it.
 **Why:** the popup was a two-click detour to the drawer and could not show the date (#429).
 **Rejected:** a sibling list in the URL (a shared link opens one observation); fetching sibling dates from the API (the tile already has them).
+
+## 2026-12-13 - Add German (de) as a UI language
+**What:** `de` added to `LANGUAGES` with generated migrations, both catalogs (formal "Sie"), the Vue block and the `deu`/`ger` mapping in `populate_vernacular_names`; instances opt in via `ENABLED_LANGUAGES`. The email fallback test now uses Japanese as its untranslated language (a language this project will not add, unlike the other EU languages).
+**Why:** requested for a German instance used by state authorities; the add-a-language recipe needed no code change.
+**Rejected:** informal "du" (the audience is public administration); shipping the German EU emblem now (instance not EU-funded; the recipe's English fallback applies until one needs it).
